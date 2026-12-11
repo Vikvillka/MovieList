@@ -19,13 +19,27 @@ The simplest design that satisfies the current requirement MUST be chosen (YAGNI
 
 ## Technology and Quality Constraints
 
-- Technology stack: TODO(TECH_STACK): not yet defined; MUST be recorded in the first approved feature plan.
+- Backend MUST be implemented with ASP.NET Core Web API (.NET).
+- Frontend MUST be implemented with React and TypeScript.
+- Persistent data MUST be stored in PostgreSQL.
+- Microservices MUST NOT be introduced.
 - Every new dependency MUST be justified in the feature plan that introduces it.
-- Secrets and credentials MUST NOT be committed to the repository.
+- Secrets and credentials, including TMDB API credentials, MUST NOT be committed to the repository or exposed to the frontend.
+
+## Product Scope and Data Boundaries
+
+- The MVP is a single-user application; authentication, registration, roles, and multiple user libraries MUST NOT be implemented.
+- TMDB MUST be the primary external movie metadata provider. Users MAY enter movies manually when TMDB has no match or is unavailable; such records MUST be marked as user-entered and MUST NOT be sourced from any other external provider.
+- The application MUST store enough TMDB metadata to display library items when TMDB is unavailable.
+- Personal data (watching status, personal ratings) MUST remain separate from TMDB data, including TMDB ratings.
+- TMDB attribution, branding, and image guidelines MUST be followed.
+- Features excluded from the MVP scope MUST NOT be implemented unless explicitly requested and the specification is updated.
 
 ## Development Workflow and Review Process
 
 - Each feature MUST follow the order: specify, plan, tasks, implement.
+- Specifications MUST NOT invent business rules; ambiguities MUST be raised with the user before planning.
+- Acceptance criteria MUST be specific and testable before planning begins.
 - Every plan MUST include a Constitution Check confirming compliance with all principles.
 - Changes MUST NOT be merged while tests are failing.
 - Reviews MUST verify compliance with these principles before approval.
@@ -38,4 +52,4 @@ The simplest design that satisfies the current requirement MUST be chosen (YAGNI
 - Any complexity beyond these principles MUST be justified in the feature plan.
 - Runtime development guidance is provided by the Spec Kit skills in .github/skills/.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 1.2.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
