@@ -1,0 +1,429 @@
+openapi: 3.0.3
+info:
+  title: MovieList API
+  version: 1.0.0
+  description: >
+    Backend API for the MovieList MVP. The backend proxies TMDB requests; the
+    frontend never calls TMDB directly. All errors use RFC 7807 Problem Details.
+servers:
+  - url: /api
+paths:
+  /tmdb/search:
+    get:
+      summary: Search TMDB movies by title
+      operationId: searchTmdbMovies
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            maxLength: 200
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+      responses:
+        '200':
+          description: One page of results (20 per page).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TmdbSearchPage'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '503':
+          $ref: '#/components/responses/TmdbUnavailable'
+
+  /tmdb/movies/{tmdbId}:
+    get:
+      summary: Get TMDB movie details
+      operationId: getTmdbMovie
+      parameters:
+        - name: tmdbId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '200':
+          description: Movie details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TmdbMovie'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/TmdbUnavailable'
+
+  /library:
+    get:
+      summary: List library movies
+      operationId: listLibraryMovies
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [all, want_to_watch, watched]
+            default: all
+        - name: q
+          in: query
+          description: Case-insensitive partial match on title and original title.
+          schema:
+            type: string
+            maxLength: 200
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [title_asc, title_desc, year_desc, year_asc, rating_desc, added_desc]
+            default: added_desc
+      responses:
+        '200':
+          description: Library movies matching the filter, search, and sort.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LibraryMovie'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+    post:
+      summary: Add a TMDB movie to the library
+      operationId: addTmdbMovie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tmdbId]
+              properties:
+                tmdbId:
+                  type: integer
+                  minimum: 1
+      responses:
+        '201':
+          description: Movie added with status want_to_watch.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryMovie'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Duplicate'
+        '503':
+          $ref: '#/components/responses/TmdbUnavailable'
+
+  /library/manual:
+    post:
+      summary: Add a user-entered movie to the library
+      operationId: addManualMovie
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManualMovieInput'
+      responses:
+        '201':
+          description: Movie added with status want_to_watch and source manual.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryMovie'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '409':
+          $ref: '#/components/responses/Duplicate'
+
+  /library/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      summary: Get a library movie
+      operationId: getLibraryMovie
+      responses:
+        '200':
+          description: Library movie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryMovie'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      summary: Update personal data, or user-entered fields for manual movies
+      operationId: updateLibraryMovie
+      description: >
+        Omitted fields are unchanged. Explicit null clears a field. Setting
+        status to want_to_watch clears personalRating. personalRating is only
+        accepted when the resulting status is watched. Title, originalTitle,
+        releaseYear, overview, genres, and runtimeMinutes are accepted only for
+        source manual; for source tmdb they are rejected with 400.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LibraryMovieUpdate'
+      responses:
+        '200':
+          description: Updated library movie.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryMovie'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Duplicate'
+    delete:
+      summary: Remove a movie from the library
+      operationId: removeLibraryMovie
+      description: Removes the library entry only. TMDB data is not affected. Confirmation is handled by the frontend.
+      responses:
+        '204':
+          description: Removed.
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /library/stats:
+    get:
+      summary: Library statistics
+      operationId: getLibraryStatistics
+      responses:
+        '200':
+          description: Statistics computed from the library.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryStatistics'
+
+components:
+  schemas:
+    TmdbSearchPage:
+      type: object
+      required: [page, totalPages, results]
+      properties:
+        page:
+          type: integer
+        totalPages:
+          type: integer
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TmdbSearchResult'
+    TmdbSearchResult:
+      type: object
+      required: [tmdbId, title]
+      properties:
+        tmdbId:
+          type: integer
+        title:
+          type: string
+        originalTitle:
+          type: string
+          nullable: true
+        releaseYear:
+          type: integer
+          nullable: true
+        posterPath:
+          type: string
+          nullable: true
+        overview:
+          type: string
+          nullable: true
+        tmdbRating:
+          type: number
+          format: float
+          nullable: true
+        inLibrary:
+          type: boolean
+          description: True when the TMDB movie is already in the library.
+    TmdbMovie:
+      allOf:
+        - $ref: '#/components/schemas/TmdbSearchResult'
+        - type: object
+          properties:
+            genres:
+              type: array
+              items:
+                type: string
+            runtimeMinutes:
+              type: integer
+              nullable: true
+    LibraryMovie:
+      type: object
+      required: [id, source, title, status, dateAdded]
+      properties:
+        id:
+          type: string
+          format: uuid
+        source:
+          type: string
+          enum: [tmdb, manual]
+        tmdbId:
+          type: integer
+          nullable: true
+        title:
+          type: string
+        originalTitle:
+          type: string
+          nullable: true
+        releaseYear:
+          type: integer
+          nullable: true
+        posterPath:
+          type: string
+          nullable: true
+        overview:
+          type: string
+          nullable: true
+        genres:
+          type: array
+          items:
+            type: string
+        runtimeMinutes:
+          type: integer
+          nullable: true
+        tmdbRating:
+          type: number
+          format: float
+          nullable: true
+        status:
+          type: string
+          enum: [want_to_watch, watched]
+        personalRating:
+          type: integer
+          minimum: 1
+          maximum: 10
+          nullable: true
+        personalNote:
+          type: string
+          nullable: true
+        dateAdded:
+          type: string
+          format: date-time
+    ManualMovieInput:
+      type: object
+      required: [title, releaseYear]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        originalTitle:
+          type: string
+          maxLength: 300
+          nullable: true
+        releaseYear:
+          type: integer
+          minimum: 1880
+          maximum: 2100
+        overview:
+          type: string
+          nullable: true
+        genres:
+          type: array
+          items:
+            type: string
+        runtimeMinutes:
+          type: integer
+          minimum: 1
+          nullable: true
+        personalNote:
+          type: string
+          nullable: true
+    LibraryMovieUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [want_to_watch, watched]
+        personalRating:
+          type: integer
+          minimum: 1
+          maximum: 10
+          nullable: true
+        personalNote:
+          type: string
+          nullable: true
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        originalTitle:
+          type: string
+          maxLength: 300
+          nullable: true
+        releaseYear:
+          type: integer
+          minimum: 1880
+          maximum: 2100
+        overview:
+          type: string
+          nullable: true
+        genres:
+          type: array
+          items:
+            type: string
+        runtimeMinutes:
+          type: integer
+          minimum: 1
+          nullable: true
+    LibraryStatistics:
+      type: object
+      required: [total, wantToWatch, watched]
+      properties:
+        total:
+          type: integer
+        wantToWatch:
+          type: integer
+        watched:
+          type: integer
+        averagePersonalRating:
+          type: number
+          format: float
+          nullable: true
+          description: Rounded to one decimal place; null when no rated watched movies exist.
+  responses:
+    ValidationError:
+      description: Invalid input (for example, empty search, rating out of range, missing required field).
+      content:
+        application/problem+json:
+          schema:
+            type: object
+    NotFound:
+      description: Resource not found.
+      content:
+        application/problem+json:
+          schema:
+            type: object
+    Duplicate:
+      description: The movie is already in the library (same TMDB ID, or same normalized title and year across sources).
+      content:
+        application/problem+json:
+          schema:
+            type: object
+    TmdbUnavailable:
+      description: TMDB cannot be reached or returned an error. Library endpoints remain available.
+      content:
+        application/problem+json:
+          schema:
+            type: object
