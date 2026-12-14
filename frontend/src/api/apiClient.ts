@@ -20,10 +20,28 @@ interface ProblemDetails {
 // status 0 marks a request that never reached the server.
 const NETWORK_ERROR_DETAIL = 'The server could not be reached. Check your connection and try again.'
 
-export async function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+  return request<T>('GET', path, undefined, signal)
+}
+
+export function apiPost<T>(path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  return request<T>('POST', path, body, signal)
+}
+
+async function request<T>(method: 'GET' | 'POST', path: string, body: unknown, signal?: AbortSignal): Promise<T> {
+  const headers: Record<string, string> = { Accept: 'application/json' }
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json'
+  }
+
   let response: Response
   try {
-    response = await fetch(path, { method: 'GET', headers: { Accept: 'application/json' }, signal })
+    response = await fetch(path, {
+      method,
+      headers,
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal,
+    })
   } catch {
     throw new ApiError(0, 'Network error', NETWORK_ERROR_DETAIL)
   }
