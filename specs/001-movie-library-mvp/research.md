@@ -6,8 +6,8 @@ All technical unknowns were resolved. Technology choices for backend, frontend, 
 
 ## 1. Backend framework
 
-- **Decision**: ASP.NET Core Web API on the current .NET LTS release (confirm exact version at project setup).
-- **Rationale**: Mandated by the constitution (Technology and Quality Constraints).
+- **Decision**: ASP.NET Core Web API on .NET 10 LTS (`net10.0`), SDK 10.0.403. All EF Core and Npgsql packages are pinned to 10.x.
+- **Rationale**: Mandated by the constitution (Technology and Quality Constraints). Pinning to 10.x avoids NU1202 and version mismatch warnings.
 - **Alternatives considered**: None; constitution requires this stack.
 
 ## 2. Frontend framework
