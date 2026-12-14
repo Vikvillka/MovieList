@@ -1,0 +1,76 @@
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Routing;
+
+namespace MovieList.Api.Modules.Tmdb;
+
+public static class TmdbEndpoints
+{
+    private const int MaxQueryLength = 200;
+
+    public static IEndpointRouteBuilder MapTmdbEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/tmdb").WithTags("TMDB");
+        group.MapGet("/search", SearchAsync);
+        group.MapGet("/movies/{tmdbId:int}", GetDetailsAsync);
+        return app;
+    }
+
+    public static async Task<Results<Ok<TmdbSearchPageDto>, ProblemHttpResult>> SearchAsync(
+        string? query,
+        int? page,
+        ITmdbClient tmdb,
+        CancellationToken cancellationToken)
+    {
+        var trimmedQuery = query?.Trim() ?? string.Empty;
+        if (trimmedQuery.Length is 0 or > MaxQueryLength)
+        {
+            return Problem(400, "Invalid search query", $"Query must be 1 to {MaxQueryLength} characters.");
+        }
+
+        var pageNumber = page ?? 1;
+        if (pageNumber < 1)
+        {
+            return Problem(400, "Invalid page", "Page must be 1 or greater.");
+        }
+
+        try
+        {
+            var result = await tmdb.SearchAsync(trimmedQuery, pageNumber, cancellationToken);
+            var results = result.Results.Select(TmdbMovieMapper.ToSearchResult).ToList();
+            return TypedResults.Ok(new TmdbSearchPageDto(result.Page, result.TotalPages, results));
+        }
+        catch (TmdbUnavailableException)
+        {
+            return Problem(503, "TMDB unavailable", "TMDB cannot be reached right now. Try again later.");
+        }
+    }
+
+    public static async Task<Results<Ok<TmdbMovieDto>, ProblemHttpResult>> GetDetailsAsync(
+        int tmdbId,
+        ITmdbClient tmdb,
+        CancellationToken cancellationToken)
+    {
+        if (tmdbId < 1)
+        {
+            return Problem(400, "Invalid TMDB id", "TMDB id must be 1 or greater.");
+        }
+
+        try
+        {
+            var movie = await tmdb.GetMovieAsync(tmdbId, cancellationToken);
+            if (movie is null)
+            {
+                return Problem(404, "Movie not found", $"No TMDB movie with id {tmdbId}.");
+            }
+
+            return TypedResults.Ok(TmdbMovieMapper.ToDetails(movie));
+        }
+        catch (TmdbUnavailableException)
+        {
+            return Problem(503, "TMDB unavailable", "TMDB cannot be reached right now. Try again later.");
+        }
+    }
+
+    private static ProblemHttpResult Problem(int statusCode, string title, string detail) =>
+        TypedResults.Problem(title: title, detail: detail, statusCode: statusCode);
+}
