@@ -70,8 +70,8 @@
 - [X] T020 [P] [US1] Contract test for `GET /api/tmdb/movies/{tmdbId}` in `backend/tests/MovieList.UnitTests/Tmdb/TmdbDetailsEndpointTests.cs`: 200 with genres and runtimeMinutes; 404 for unknown id; 503 on timeout; contract `/tmdb/movies/{tmdbId}`
 - [X] T021 [P] [US1] Unit tests for TMDB mapping in `backend/tests/MovieList.UnitTests/Tmdb/TmdbMovieMapperTests.cs`: missing poster yields null `LibraryMovie.poster_path`; blank overview yields null `LibraryMovie.overview`; missing or invalid release date yields null `LibraryMovie.release_year` (FR-006); TMDB vote average stored as `LibraryMovie.tmdb_rating` in 0.0 to 10.0
 - [X] T022 [P] [US1] Contract test for `POST /api/library` (TMDB add) in `backend/tests/MovieList.UnitTests/Library/AddTmdbMovieTests.cs`: 201 with source tmdb, tmdbId set, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.status`); 404 for unknown TMDB id; 503 when TMDB is unavailable
-- [ ] T023 [P] [US1] Frontend test `frontend/tests/features/search/SearchForm.test.tsx`: whitespace-only query shows a validation message and does not call the API (FR-002); empty results show an empty-results message
-- [ ] T024 [P] [US1] Frontend test `frontend/tests/features/search/SearchResultCard.test.tsx`: placeholder poster when missing; overview block omitted when blank; year omitted when missing; rating omitted when missing (FR-003, FR-006)
+- [X] T023 [P] [US1] Frontend test `frontend/tests/features/search/SearchForm.test.tsx`: whitespace-only query shows a validation message and does not call the API (FR-002); empty results show an empty-results message
+- [X] T024 [P] [US1] Frontend test `frontend/tests/features/search/SearchResultCard.test.tsx`: placeholder poster when missing; overview block omitted when blank; year omitted when missing; rating omitted when missing (FR-003, FR-006)
 
 ### Implementation for User Story 1
 
@@ -81,11 +81,11 @@
 - [X] T028 [US1] Implement TMDB endpoints in `backend/src/MovieList.Api/Modules/Tmdb/TmdbEndpoints.cs`: search (trim query, reject empty or longer than 200 characters, `page` >= 1) and details; register them in `backend/src/MovieList.Api/Program.cs` (depends on T026, T027)
 - [X] T029 [US1] Implement `LibraryService.AddFromTmdbAsync` in `backend/src/MovieList.Api/Modules/Library/LibraryService.cs`: fetch details, set `LibraryMovie.source` to tmdb, `LibraryMovie.tmdb_id`, `LibraryMovie.normalized_title` (via T009), `LibraryMovie.status` to want_to_watch, and `LibraryMovie.date_added` in UTC (depends on T009, T010, T026)
 - [X] T030 [US1] Implement `POST /api/library` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` returning 201, 404, and 503 ProblemDetails; register it in `backend/src/MovieList.Api/Program.cs` (depends on T029)
-- [ ] T031 [P] [US1] Implement `frontend/src/api/tmdbApi.ts` (`searchMovies(query, page)`, `getMovie(tmdbId)`) and `frontend/src/api/libraryApi.ts` (`addTmdbMovie(tmdbId)`) on top of `apiClient.ts`
-- [ ] T032 [P] [US1] Create `frontend/src/shared/posterUrl.ts` building TMDB image URLs from a constant base URL (the image base is not a secret)
-- [ ] T033 [US1] Implement `frontend/src/features/search/SearchForm.tsx` and `frontend/src/features/search/SearchPage.tsx` with whitespace rejection, empty-results message, and a "Load more" control that requests the next page of 20 (FR-004) (depends on T031)
-- [ ] T034 [US1] Implement `frontend/src/features/search/SearchResultCard.tsx` using `posterUrl.ts` with placeholder and omitted fields (FR-003, FR-006) (depends on T032)
-- [ ] T035 [US1] Implement `frontend/src/features/search/TmdbMovieDetailsPage.tsx` showing TMDB details and an "Add to library" action; show an understandable error when TMDB is unavailable (FR-038) (depends on T031)
+- [X] T031 [P] [US1] Implement `frontend/src/api/tmdbApi.ts` (`searchMovies(query, page)`, `getMovie(tmdbId)`) and `frontend/src/api/libraryApi.ts` (`addTmdbMovie(tmdbId)`) on top of `apiClient.ts`
+- [X] T032 [P] [US1] Create `frontend/src/shared/posterUrl.ts` building TMDB image URLs from a constant base URL (the image base is not a secret)
+- [X] T033 [US1] Implement `frontend/src/features/search/SearchForm.tsx` and `frontend/src/features/search/SearchPage.tsx` with whitespace rejection, empty-results message, and a "Load more" control that requests the next page of 20 (FR-004) (depends on T031)
+- [X] T034 [US1] Implement `frontend/src/features/search/SearchResultCard.tsx` using `posterUrl.ts` with placeholder and omitted fields (FR-003, FR-006) (depends on T032)
+- [X] T035 [US1] Implement `frontend/src/features/search/TmdbMovieDetailsPage.tsx` showing TMDB details and an "Add to library" action; show an understandable error when TMDB is unavailable (FR-038) (depends on T031)
 
 **Checkpoint**: User Story 1 is fully functional and testable independently (MVP).
 
