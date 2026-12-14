@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using MovieList.Api.Infrastructure;
+using MovieList.Api.Modules.Library;
 using MovieList.Api.Modules.Tmdb;
 
 namespace MovieList.Api;
@@ -16,6 +17,8 @@ public class Program
         builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseNpgsql(builder.Configuration.GetConnectionString("MovieList")));
 
+        builder.Services.AddScoped<LibraryService>();
+        builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddOptions<TmdbOptions>().BindConfiguration(TmdbOptions.SectionName);
         builder.Services.AddHttpClient<ITmdbClient, TmdbClient>((services, client) =>
         {
@@ -30,6 +33,7 @@ public class Program
         app.UseStatusCodePages();
 
         app.MapTmdbEndpoints();
+        app.MapLibraryEndpoints();
 
         app.Run();
     }
