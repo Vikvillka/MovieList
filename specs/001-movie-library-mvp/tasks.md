@@ -120,18 +120,18 @@
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T043 [P] [US3] Integration tests for search and filter in `backend/tests/MovieList.UnitTests/Library/LibraryListSearchTests.cs`: case-insensitive partial match on `LibraryMovie.title` and `LibraryMovie.original_title`; status filter All, want_to_watch, watched; combined search and filter (FR-027, FR-028)
-- [ ] T044 [P] [US3] Integration tests for sorting in `backend/tests/MovieList.UnitTests/Library/LibraryListSortTests.cs`: each sort option from data-model.md "Sort keys"; `LibraryMovie.release_year` and `LibraryMovie.personal_rating` nulls last in both directions (FR-030); ties ordered by `LibraryMovie.date_added` newest first (FR-031)
-- [ ] T045 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryWithoutTmdbTests.cs`: TMDB fake fails on every call; `GET /api/library` with search, filter, and sort returns 200 and the fake records zero calls (FR-032, FR-037, SC-004)
-- [ ] T046 [P] [US3] Frontend test `frontend/tests/features/library/LibraryPage.test.tsx`: search input, status filter, and sort select pass parameters to the API; no-matches message shown (US3 scenario 7); no TMDB API module is imported
-- [ ] T047 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
+- [X] T043 [P] [US3] Integration tests for search and filter in `backend/tests/MovieList.UnitTests/Library/LibraryListSearchTests.cs`: case-insensitive partial match on `LibraryMovie.title` and `LibraryMovie.original_title`; status filter All, want_to_watch, watched; combined search and filter (FR-027, FR-028)
+- [X] T044 [P] [US3] Integration tests for sorting in `backend/tests/MovieList.UnitTests/Library/LibraryListSortTests.cs`: each sort option from data-model.md "Sort keys"; `LibraryMovie.release_year` and `LibraryMovie.personal_rating` nulls last in both directions (FR-030); ties ordered by `LibraryMovie.date_added` newest first (FR-031)
+- [X] T045 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryWithoutTmdbTests.cs`: TMDB fake fails on every call; `GET /api/library` with search, filter, and sort returns 200 and the fake records zero calls (FR-032, FR-037, SC-004)
+- [X] T046 [P] [US3] Frontend test `frontend/tests/features/library/LibraryPage.test.tsx`: search input, status filter, and sort select pass parameters to the API; no-matches message shown (US3 scenario 7); no TMDB API module is imported
+- [X] T047 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
 
 ### Implementation for User Story 3
 
-- [ ] T048 [US3] Implement `LibraryQuery` in `backend/src/MovieList.Api/Modules/Library/LibraryQuery.cs` with EF Core: case-insensitive partial match, status filter, and sort keys with `NULLS LAST` and `date_added` tie-break from data-model.md "Sort keys" (`LibraryMovie.release_year`, `LibraryMovie.personal_rating`, `LibraryMovie.date_added`) (depends on T043, T044)
-- [ ] T049 [US3] Implement `GET /api/library` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` with `status`, `q`, and `sort` validation (400 on unknown values) (depends on T048)
-- [ ] T050 [P] [US3] Implement `listLibraryMovies` in `frontend/src/api/libraryApi.ts`
-- [ ] T051 [US3] Implement `frontend/src/features/library/LibraryPage.tsx` and `frontend/src/features/library/LibraryFilters.tsx` (search, status, sort controls, no-matches message) (depends on T050)
+- [X] T048 [US3] Implement `LibraryQuery` in `backend/src/MovieList.Api/Modules/Library/LibraryQuery.cs` with EF Core: case-insensitive partial match, status filter, and sort keys with `NULLS LAST` and `date_added` tie-break from data-model.md "Sort keys" (`LibraryMovie.release_year`, `LibraryMovie.personal_rating`, `LibraryMovie.date_added`) (depends on T043, T044)
+- [X] T049 [US3] Implement `GET /api/library` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` with `status`, `q`, and `sort` validation (400 on unknown values) (depends on T048)
+- [X] T050 [P] [US3] Implement `listLibraryMovies` in `frontend/src/api/libraryApi.ts`
+- [X] T051 [US3] Implement `frontend/src/features/library/LibraryPage.tsx` and `frontend/src/features/library/LibraryFilters.tsx` (search, status, sort controls, no-matches message) (depends on T050)
 
 ---
 
