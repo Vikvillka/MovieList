@@ -9,6 +9,11 @@ export interface LibraryMovie {
   personalRating: number | null
 }
 
+export interface ManualMovieInput {
+  title: string
+  releaseYear: number
+}
+
 // Omitted fields are unchanged; an explicit null clears personalRating.
 export interface UpdateLibraryMovieInput {
   status?: string
@@ -30,6 +35,10 @@ export function listLibraryMovies(params: LibraryListParams): Promise<LibraryMov
   }
 
   return apiGet<LibraryMovie[]>(`/api/library?${query.toString()}`)
+}
+
+export function addManualMovie(input: ManualMovieInput): Promise<LibraryMovie> {
+  return apiPost<LibraryMovie>('/api/library/manual', input)
 }
 
 export function addTmdbMovie(tmdbId: number): Promise<LibraryMovie> {

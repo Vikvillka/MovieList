@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { searchMovies, type TmdbSearchResult } from '../../api/tmdbApi'
+import { ManualAddForm } from './ManualAddForm'
 import { SearchForm } from './SearchForm'
 import { SearchResultCard } from './SearchResultCard'
 
@@ -11,10 +12,13 @@ export function SearchPage() {
   const [totalPages, setTotalPages] = useState(0)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [tmdbUnavailable, setTmdbUnavailable] = useState(false)
+  const [showManualForm, setShowManualForm] = useState(false)
 
   async function load(searchQuery: string, pageNumber: number) {
     setLoading(true)
     setError(null)
+    setTmdbUnavailable(false)
     try {
       const data = await searchMovies(searchQuery, pageNumber)
       setResults((previous) => (pageNumber === 1 ? data.results : [...previous, ...data.results]))
@@ -22,6 +26,7 @@ export function SearchPage() {
       setTotalPages(data.totalPages)
     } catch (err) {
       setError(err instanceof ApiError ? err.detail : 'Search failed. Try again.')
+      setTmdbUnavailable(err instanceof ApiError && err.status === 503)
     } finally {
       setLoading(false)
     }
@@ -39,6 +44,7 @@ export function SearchPage() {
   }
 
   const showEmpty = query !== null && !loading && !error && results.length === 0
+  const offerManualAdd = query !== null && !loading && (showEmpty || tmdbUnavailable)
 
   return (
     <section>
@@ -46,6 +52,12 @@ export function SearchPage() {
       <SearchForm onSearch={handleSearch} disabled={loading} />
       {error && <p role="alert">{error}</p>}
       {showEmpty && <p>No movies found for &ldquo;{query}&rdquo;.</p>}
+      {offerManualAdd && !showManualForm && (
+        <button type="button" onClick={() => setShowManualForm(true)}>
+          Add manually
+        </button>
+      )}
+      {offerManualAdd && showManualForm && <ManualAddForm />}
       <ul>
         {results.map((result) => (
           <li key={result.tmdbId}>
