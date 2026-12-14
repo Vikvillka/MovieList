@@ -25,12 +25,12 @@
 
 **Purpose**: Project initialization and tooling
 
-- [ ] T001 Create backend solution `backend/MovieList.sln` with the API project `backend/src/MovieList.Api/MovieList.Api.csproj` (ASP.NET Core Web API on the current .NET LTS per research.md §1) and test projects `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj` and `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`
-- [ ] T002 Create the React and TypeScript Vite project in `frontend/` with `frontend/package.json`, `frontend/tsconfig.json`, `frontend/index.html`, and `frontend/src/main.tsx`
-- [ ] T003 [P] Add `Npgsql.EntityFrameworkCore.PostgreSQL` and `Microsoft.EntityFrameworkCore.Design` packages to `backend/src/MovieList.Api/MovieList.Api.csproj`
-- [ ] T004 [P] Add `xunit`, `Microsoft.AspNetCore.Mvc.Testing`, and `Testcontainers.PostgreSQL` packages to `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`, and `xunit` to `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj`
-- [ ] T005 [P] Install Vitest, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, and `jsdom` in `frontend/package.json`; configure Vitest in `frontend/vite.config.ts` and create `frontend/tests/setup.ts`
-- [ ] T006 [P] Create `backend/src/MovieList.Api/appsettings.json` with a `Tmdb` section containing `BaseUrl` and `TimeoutSeconds` only (no token value), and add ignore rules for `appsettings.Development.json`, `.env*`, and `secrets.json` to `.gitignore` (constitution: secrets never committed)
+- [x] T001 Create backend solution `backend/MovieList.sln` with the API project `backend/src/MovieList.Api/MovieList.Api.csproj` (ASP.NET Core Web API on the current .NET LTS per research.md §1) and test projects `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj` and `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`
+- [x] T002 Create the React and TypeScript Vite project in `frontend/` with `frontend/package.json`, `frontend/tsconfig.json`, `frontend/index.html`, and `frontend/src/main.tsx`
+- [x] T003 [P] Add `Npgsql.EntityFrameworkCore.PostgreSQL` and `Microsoft.EntityFrameworkCore.Design` packages to `backend/src/MovieList.Api/MovieList.Api.csproj`
+- [x] T004 [P] Add `xunit`, `Microsoft.AspNetCore.Mvc.Testing`, and `Testcontainers.PostgreSQL` packages to `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`, and `xunit` to `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj`
+- [x] T005 [P] Install Vitest, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, and `jsdom` in `frontend/package.json`; configure Vitest in `frontend/vite.config.ts` and create `frontend/tests/setup.ts`
+- [x] T006 [P] Create `backend/src/MovieList.Api/appsettings.json` with a `Tmdb` section containing `BaseUrl` and `TimeoutSeconds` only (no token value), and add ignore rules for `appsettings.Development.json`, `.env*`, and `secrets.json` to `.gitignore` (constitution: secrets never committed)
 
 ---
 
