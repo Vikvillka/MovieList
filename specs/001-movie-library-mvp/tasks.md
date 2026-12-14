@@ -17,7 +17,7 @@
 ## Path Conventions
 
 - Backend: `backend/src/MovieList.Api/`, tests in `backend/tests/MovieList.UnitTests/`
-- Backend tests are unit tests only (constitution v2.0.0). Any task that names `backend/tests/MovieList.IntegrationTests/` is implemented in `backend/tests/MovieList.UnitTests/` with the same sub-folder and file name, using mocks or EF Core InMemory data. "Contract" or "integration" wording means testing endpoint or service behavior without a database or real TMDB.
+- Backend tests are unit tests only (constitution v2.0.0). Any task that names an integration-test path under `backend/tests/` is implemented in `backend/tests/MovieList.UnitTests/` with the same sub-folder and file name, using mocks or EF Core InMemory data. "Contract" or "integration" wording means testing endpoint or service behavior without a database or real TMDB.
 - Frontend: `frontend/src/`, tests in `frontend/tests/`
 
 ---
@@ -66,10 +66,10 @@
 
 ### Tests for User Story 1 (write first, must fail)
 
-- [ ] T019 [P] [US1] Contract test for `GET /api/tmdb/search` in `backend/tests/MovieList.IntegrationTests/Tmdb/TmdbSearchEndpointTests.cs`: 400 for empty or whitespace-only query with zero TMDB calls (FR-002); 200 with page, totalPages, and up to 20 results; 503 ProblemDetails when TMDB fails (FR-038); contract `/tmdb/search`
-- [ ] T020 [P] [US1] Contract test for `GET /api/tmdb/movies/{tmdbId}` in `backend/tests/MovieList.IntegrationTests/Tmdb/TmdbDetailsEndpointTests.cs`: 200 with genres and runtimeMinutes; 404 for unknown id; 503 on timeout; contract `/tmdb/movies/{tmdbId}`
+- [ ] T019 [P] [US1] Contract test for `GET /api/tmdb/search` in `backend/tests/MovieList.UnitTests/Tmdb/TmdbSearchEndpointTests.cs`: 400 for empty or whitespace-only query with zero TMDB calls (FR-002); 200 with page, totalPages, and up to 20 results; 503 ProblemDetails when TMDB fails (FR-038); contract `/tmdb/search`
+- [ ] T020 [P] [US1] Contract test for `GET /api/tmdb/movies/{tmdbId}` in `backend/tests/MovieList.UnitTests/Tmdb/TmdbDetailsEndpointTests.cs`: 200 with genres and runtimeMinutes; 404 for unknown id; 503 on timeout; contract `/tmdb/movies/{tmdbId}`
 - [ ] T021 [P] [US1] Unit tests for TMDB mapping in `backend/tests/MovieList.UnitTests/Tmdb/TmdbMovieMapperTests.cs`: missing poster yields null `LibraryMovie.poster_path`; blank overview yields null `LibraryMovie.overview`; missing or invalid release date yields null `LibraryMovie.release_year` (FR-006); TMDB vote average stored as `LibraryMovie.tmdb_rating` in 0.0 to 10.0
-- [ ] T022 [P] [US1] Contract test for `POST /api/library` (TMDB add) in `backend/tests/MovieList.IntegrationTests/Library/AddTmdbMovieTests.cs`: 201 with source tmdb, tmdbId set, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.status`); 404 for unknown TMDB id; 503 when TMDB is unavailable
+- [ ] T022 [P] [US1] Contract test for `POST /api/library` (TMDB add) in `backend/tests/MovieList.UnitTests/Library/AddTmdbMovieTests.cs`: 201 with source tmdb, tmdbId set, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.status`); 404 for unknown TMDB id; 503 when TMDB is unavailable
 - [ ] T023 [P] [US1] Frontend test `frontend/tests/features/search/SearchForm.test.tsx`: whitespace-only query shows a validation message and does not call the API (FR-002); empty results show an empty-results message
 - [ ] T024 [P] [US1] Frontend test `frontend/tests/features/search/SearchResultCard.test.tsx`: placeholder poster when missing; overview block omitted when blank; year omitted when missing; rating omitted when missing (FR-003, FR-006)
 
@@ -100,7 +100,7 @@
 ### Tests for User Story 2 (write first, must fail)
 
 - [ ] T036 [P] [US2] Unit tests for status and rating rules in `backend/tests/MovieList.UnitTests/Library/LibraryMovieRulesTests.cs`: rating rejected when resulting status is want_to_watch (`LibraryMovie.personal_rating`, `LibraryMovie.status`); rating outside 1 to 10 rejected; switching watched to want_to_watch clears rating (FR-021); switching to watched assigns no rating
-- [ ] T037 [P] [US2] Contract test for `PATCH /api/library/{id}` status and rating in `backend/tests/MovieList.IntegrationTests/Library/UpdateStatusAndRatingTests.cs`: 400 when rating set on want_to_watch; 400 for 0, 11, 7.5, and text (FR-019); rating unchanged after a rejected value; 200 with rating removed after watched to want_to_watch; contract `/library/{id}` PATCH
+- [ ] T037 [P] [US2] Contract test for `PATCH /api/library/{id}` status and rating in `backend/tests/MovieList.UnitTests/Library/UpdateStatusAndRatingTests.cs`: 400 when rating set on want_to_watch; 400 for 0, 11, 7.5, and text (FR-019); rating unchanged after a rejected value; 200 with rating removed after watched to want_to_watch; contract `/library/{id}` PATCH
 - [ ] T038 [P] [US2] Unit test for personal rating rules in `backend/tests/MovieList.UnitTests/Library/PersonalRatingConstraintTests.cs`: service rejects `LibraryMovie.personal_rating` set while `LibraryMovie.status` is want_to_watch, and values outside 1 to 10 (the database CHECK constraint is checked manually, constitution v2.0.0)
 - [ ] T039 [P] [US2] Frontend tests `frontend/tests/features/library/StatusControl.test.tsx` and `frontend/tests/features/library/RatingControl.test.tsx`: rating control shows "Ratings require the Watched status" for Want to Watch; invalid entries rejected with a message and previous value kept; clearing rating keeps status Watched (FR-018, US2 scenario 6)
 
@@ -120,11 +120,11 @@
 
 ### Tests for User Story 3 (write first, must fail)
 
-- [ ] T043 [P] [US3] Integration tests for search and filter in `backend/tests/MovieList.IntegrationTests/Library/LibraryListSearchTests.cs`: case-insensitive partial match on `LibraryMovie.title` and `LibraryMovie.original_title`; status filter All, want_to_watch, watched; combined search and filter (FR-027, FR-028)
-- [ ] T044 [P] [US3] Integration tests for sorting in `backend/tests/MovieList.IntegrationTests/Library/LibraryListSortTests.cs`: each sort option from data-model.md "Sort keys"; `LibraryMovie.release_year` and `LibraryMovie.personal_rating` nulls last in both directions (FR-030); ties ordered by `LibraryMovie.date_added` newest first (FR-031)
-- [ ] T045 [P] [US3] Integration test in `backend/tests/MovieList.IntegrationTests/Library/LibraryWithoutTmdbTests.cs`: TMDB fake fails on every call; `GET /api/library` with search, filter, and sort returns 200 and the fake records zero calls (FR-032, FR-037, SC-004)
+- [ ] T043 [P] [US3] Integration tests for search and filter in `backend/tests/MovieList.UnitTests/Library/LibraryListSearchTests.cs`: case-insensitive partial match on `LibraryMovie.title` and `LibraryMovie.original_title`; status filter All, want_to_watch, watched; combined search and filter (FR-027, FR-028)
+- [ ] T044 [P] [US3] Integration tests for sorting in `backend/tests/MovieList.UnitTests/Library/LibraryListSortTests.cs`: each sort option from data-model.md "Sort keys"; `LibraryMovie.release_year` and `LibraryMovie.personal_rating` nulls last in both directions (FR-030); ties ordered by `LibraryMovie.date_added` newest first (FR-031)
+- [ ] T045 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryWithoutTmdbTests.cs`: TMDB fake fails on every call; `GET /api/library` with search, filter, and sort returns 200 and the fake records zero calls (FR-032, FR-037, SC-004)
 - [ ] T046 [P] [US3] Frontend test `frontend/tests/features/library/LibraryPage.test.tsx`: search input, status filter, and sort select pass parameters to the API; no-matches message shown (US3 scenario 7); no TMDB API module is imported
-- [ ] T047 [P] [US3] Integration test in `backend/tests/MovieList.IntegrationTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
+- [ ] T047 [P] [US3] Integration test in `backend/tests/MovieList.UnitTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
 
 ### Implementation for User Story 3
 
@@ -143,7 +143,7 @@
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T052 [P] [US4] Contract test for `POST /api/library/manual` in `backend/tests/MovieList.IntegrationTests/Library/AddManualMovieTests.cs`: 201 with source manual, tmdbId null, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.status`); 400 when `LibraryMovie.title` or `LibraryMovie.release_year` is missing (FR-010); 400 for year outside 1880 to 2100; 201 when all optional fields are omitted
+- [ ] T052 [P] [US4] Contract test for `POST /api/library/manual` in `backend/tests/MovieList.UnitTests/Library/AddManualMovieTests.cs`: 201 with source manual, tmdbId null, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.status`); 400 when `LibraryMovie.title` or `LibraryMovie.release_year` is missing (FR-010); 400 for year outside 1880 to 2100; 201 when all optional fields are omitted
 - [ ] T053 [P] [US4] Frontend test `frontend/tests/features/search/ManualAddForm.test.tsx`: save is blocked and missing title or year indicated; valid input submits; the manual path is offered when search returns no results and when TMDB is unavailable (US4 scenarios 1 to 3)
 
 ### Implementation for User Story 4
@@ -164,9 +164,9 @@
 
 ### Tests for User Story 5 (write first, must fail)
 
-- [ ] T059 [P] [US5] Integration test in `backend/tests/MovieList.IntegrationTests/Library/DuplicateTmdbTests.cs`: second `POST /api/library` for the same tmdbId returns 409 with an explanatory detail and creates no row (FR-014, FR-016); search result for that id has `inLibrary` true (FR-015)
-- [ ] T060 [P] [US5] Integration test in `backend/tests/MovieList.IntegrationTests/Library/DuplicateTitleYearTests.cs`: manual "  dune " with year 2021 after "Dune" 2021 returns 409 (FR-015 case and whitespace); TMDB add matching a manual movie's normalized title and year returns 409; manual add matching a TMDB movie returns 409 (cross-source, clarified)
-- [ ] T061 [P] [US5] Integration test in `backend/tests/MovieList.IntegrationTests/Library/ConcurrentDuplicateTests.cs`: two parallel `POST /api/library` requests for the same TMDB id produce exactly one 201 and one 409 via the unique index (research.md §7)
+- [ ] T059 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/DuplicateTmdbTests.cs`: second `POST /api/library` for the same tmdbId returns 409 with an explanatory detail and creates no row (FR-014, FR-016); search result for that id has `inLibrary` true (FR-015)
+- [ ] T060 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/DuplicateTitleYearTests.cs`: manual "  dune " with year 2021 after "Dune" 2021 returns 409 (FR-015 case and whitespace); TMDB add matching a manual movie's normalized title and year returns 409; manual add matching a TMDB movie returns 409 (cross-source, clarified)
+- [ ] T061 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/ConcurrentDuplicateTests.cs`: two parallel `POST /api/library` requests for the same TMDB id produce exactly one 201 and one 409 via the unique index (research.md §7)
 - [ ] T062 [P] [US5] Frontend test `frontend/tests/features/search/DuplicateMessage.test.tsx`: a 409 response shows "This movie is already in your library" and no success state; search cards show an "In library" badge
 
 ### Implementation for User Story 5
@@ -186,7 +186,7 @@
 
 ### Tests for User Story 6 (write first, must fail)
 
-- [ ] T067 [P] [US6] Integration test for `GET /api/library/stats` in `backend/tests/MovieList.IntegrationTests/Library/LibraryStatisticsTests.cs`: totals per status; average uses only rated watched movies, rounded to one decimal (FR-033, FR-034); average null when none; zeros for an empty library
+- [ ] T067 [P] [US6] Integration test for `GET /api/library/stats` in `backend/tests/MovieList.UnitTests/Library/LibraryStatisticsTests.cs`: totals per status; average uses only rated watched movies, rounded to one decimal (FR-033, FR-034); average null when none; zeros for an empty library
 - [ ] T068 [P] [US6] Frontend test `frontend/tests/features/stats/StatsPanel.test.tsx`: counts displayed; "Not available" when average is null; empty-state message encouraging the first add when total is 0 (FR-035)
 
 ### Implementation for User Story 6
@@ -206,11 +206,11 @@
 
 ### Tests for User Story 7 (write first, must fail)
 
-- [ ] T073 [P] [US7] Contract test for note updates in `backend/tests/MovieList.IntegrationTests/Library/UpdatePersonalNoteTests.cs`: set, change, and clear `LibraryMovie.personal_note` through PATCH with null (FR-023)
-- [ ] T074 [P] [US7] Contract test in `backend/tests/MovieList.IntegrationTests/Library/UpdateTmdbMovieTests.cs`: PATCH of `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, or `LibraryMovie.runtime_minutes` on a tmdb movie returns 400 (FR-024)
-- [ ] T075 [P] [US7] Contract test in `backend/tests/MovieList.IntegrationTests/Library/UpdateManualMovieTests.cs`: all fields of a manual movie editable (FR-024); title and year cannot be emptied; edit that matches another entry's normalized title and year returns 409 with no change saved (spec edge case)
-- [ ] T076 [P] [US7] Contract test for removal in `backend/tests/MovieList.IntegrationTests/Library/RemoveLibraryMovieTests.cs`: DELETE returns 204 and removes the row; unknown id returns 404; zero TMDB calls (FR-026)
-- [ ] T077 [P] [US7] Integration test in `backend/tests/MovieList.IntegrationTests/Library/ReAddAfterRemovalTests.cs`: after removal, adding the same movie succeeds with a new row and a new `LibraryMovie.date_added` (US5 scenario 3; depends on T081)
+- [ ] T073 [P] [US7] Contract test for note updates in `backend/tests/MovieList.UnitTests/Library/UpdatePersonalNoteTests.cs`: set, change, and clear `LibraryMovie.personal_note` through PATCH with null (FR-023)
+- [ ] T074 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateTmdbMovieTests.cs`: PATCH of `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, or `LibraryMovie.runtime_minutes` on a tmdb movie returns 400 (FR-024)
+- [ ] T075 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateManualMovieTests.cs`: all fields of a manual movie editable (FR-024); title and year cannot be emptied; edit that matches another entry's normalized title and year returns 409 with no change saved (spec edge case)
+- [ ] T076 [P] [US7] Contract test for removal in `backend/tests/MovieList.UnitTests/Library/RemoveLibraryMovieTests.cs`: DELETE returns 204 and removes the row; unknown id returns 404; zero TMDB calls (FR-026)
+- [ ] T077 [P] [US7] Integration test in `backend/tests/MovieList.UnitTests/Library/ReAddAfterRemovalTests.cs`: after removal, adding the same movie succeeds with a new row and a new `LibraryMovie.date_added` (US5 scenario 3; depends on T081)
 - [ ] T078 [P] [US7] Unit test in `backend/tests/MovieList.UnitTests/Library/StorageFailureTests.cs`: when the mocked repository throws, PATCH and DELETE return 500 ProblemDetails and never report success (FR-039)
 - [ ] T079 [P] [US7] Frontend test `frontend/tests/features/library/LibraryMovieDetailsPage.test.tsx`: note saves and displays; TMDB fields are read-only; manual fields are editable; remove requires confirmation; cancel leaves the movie unchanged; API failure shows an error and not a success state (FR-025, FR-039)
 
