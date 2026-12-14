@@ -39,5 +39,6 @@ describe('TMDB attribution', () => {
     renderAt(path)
 
     expect(screen.getByText(ATTRIBUTION)).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'The Movie Database (TMDB)' })).toBeInTheDocument()
   })
 })
