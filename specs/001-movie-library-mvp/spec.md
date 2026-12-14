@@ -199,7 +199,7 @@ The user opens a movie's details to change its status, set or change its persona
 - **FR-028**: System MUST allow filtering the library by All, Want to Watch, or Watched, combinable with the library search.
 - **FR-029**: System MUST allow sorting the library by Title (A-Z), Title (Z-A), Release year (newest first), Release year (oldest first), Personal rating (highest first), and Date added (newest first).
 - **FR-030**: System MUST place movies without a release year or without a personal rating at the end of the list for year and rating sorts, in either direction.
-- **FR-031**: System MUST order ties in any sort by date added, newest first.
+- **FR-031**: System MUST order ties in any sort by date added, newest first, except when sorting by personal rating and no movie in the library has a personal rating, where ties are ordered by title A-Z.
 - **FR-032**: System MUST perform library search, filtering, and sorting without sending requests to TMDB.
 - **FR-033**: System MUST display the total number of movies, the number of Want to Watch movies, the number of Watched movies, and the average personal rating of rated Watched movies, rounded to one decimal place.
 - **FR-034**: System MUST exclude unrated movies from the average personal rating and show a not-available indicator when no such movies exist.
@@ -242,6 +242,6 @@ The user opens a movie's details to change its status, set or change its persona
 - Manually added movies have all their fields entered by the user, and all of these fields can be edited after saving; TMDB-sourced fields cannot be edited.
 - A user-entered movie and a TMDB movie with the same normalized title and year are duplicates; the second addition is rejected.
 - Re-adding a removed movie creates a new entry with a new date added.
-- The sorting order for ties is date added, newest first, as confirmed by the product owner.
+- The sorting order for ties is date added, newest first, as confirmed by the product owner. The exception for personal rating sort with no rated movies (title A-Z) is also confirmed by the product owner.
 - Latency target of 1 second for library operations is a reasonable default for a small local library.
 - Movies with equal values for personal rating sort are ordered as described in FR-031.

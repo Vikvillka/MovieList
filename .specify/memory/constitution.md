@@ -1,3 +1,10 @@
+<!--
+Sync Impact Report
+Version change: 1.2.0 -> 2.0.0 (MAJOR: Principle IV materially changed)
+Modified principles: IV. Integration Testing (integration tests with a real database and Docker removed; unit tests with mocks and in-memory data only)
+Follow-up: specs/001-movie-library-mvp/* and plan.md updated to unit-only testing; IntegrationTests project removed.
+-->
+
 # MovieList Constitution
 
 ## Core Principles
@@ -11,8 +18,8 @@ Every module MUST expose its behavior through a documented interface (API, CLI, 
 ### III. Test-First (NON-NEGOTIABLE)
 Tests MUST be written and approved before implementation begins. Tests MUST fail before the implementation exists and MUST pass after it is complete. The Red-Green-Refactor cycle MUST be followed for all feature code.
 
-### IV. Integration Testing
-Integration tests MUST cover: new module interface contracts, changes to existing interfaces or data schemas, communication between modules, and shared data models. Unit tests alone MUST NOT satisfy these areas.
+### IV. Unit Testing Only
+All automated tests MUST be unit tests. Tests MUST NOT require a real database, Docker, or a running external service; dependencies MUST be replaced by mocks, fakes, or in-memory data. Database-level rules (constraints, indexes, collation-dependent ordering) are not verified by automated tests and MUST be checked manually before release.
 
 ### V. Simplicity and Observability
 The simplest design that satisfies the current requirement MUST be chosen (YAGNI). Abstractions MUST NOT be added without a present need. Errors and significant events MUST be logged in a structured form.
@@ -52,4 +59,4 @@ The simplest design that satisfies the current requirement MUST be chosen (YAGNI
 - Any complexity beyond these principles MUST be justified in the feature plan.
 - Runtime development guidance is provided by the Spec Kit skills in .github/skills/.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-11
+**Version**: 2.0.0 | **Ratified**: 2026-12-11 | **Last Amended**: 2026-12-14

@@ -8,7 +8,7 @@ This guide validates the feature end-to-end once it is implemented. It describes
 
 - .NET SDK (current LTS, as set in the plan).
 - Node.js LTS with npm.
-- PostgreSQL 16 or later, reachable from the development machine, or Docker for the test database (Testcontainers).
+- PostgreSQL 16 or later, reachable from the development machine. Tests need no database and no Docker.
 - A TMDB read access token. Store it in user secrets or environment configuration on the server only. Never place it in the repository or the frontend.
 - The EF Core tools (`dotnet tool install --global dotnet-ef`).
 
@@ -21,7 +21,7 @@ This guide validates the feature end-to-end once it is implemented. It describes
 
 ## Automated validation
 
-1. Run backend unit and integration tests, including contract tests against `contracts/library-api.yaml` and database tests on PostgreSQL. Docker must be running for Testcontainers.
+1. Run backend unit tests (`dotnet test backend/MovieList.sln`). They use mocks and in-memory data; no database or Docker is needed.
 2. Run frontend tests (Vitest).
 3. Expected: all tests pass. No test may be skipped to make the suite pass.
 

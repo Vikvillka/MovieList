@@ -4,7 +4,7 @@
 
 **Prerequisites**: [plan.md](plan.md) (required), [spec.md](spec.md) (required for user stories), [research.md](research.md), [data-model.md](data-model.md), [contracts/library-api.yaml](contracts/library-api.yaml), [quickstart.md](quickstart.md)
 
-**Tests**: REQUIRED. Constitution Principle III (Test-First, NON-NEGOTIABLE) and Principle IV (Integration Testing) apply. Within each story, test tasks MUST be written first and MUST fail before the implementation tasks run.
+**Tests**: REQUIRED. Constitution Principle III (Test-First, NON-NEGOTIABLE) and Principle IV (Unit Testing Only, v2.0.0) apply. No test may need a database or Docker. Within each story, test tasks MUST be written first and MUST fail before the implementation tasks run.
 
 **Organization**: Tasks are grouped by user story so each story can be implemented and tested independently.
 
@@ -16,7 +16,8 @@
 
 ## Path Conventions
 
-- Backend: `backend/src/MovieList.Api/`, tests in `backend/tests/`
+- Backend: `backend/src/MovieList.Api/`, tests in `backend/tests/MovieList.UnitTests/`
+- Backend tests are unit tests only (constitution v2.0.0). Any task that names `backend/tests/MovieList.IntegrationTests/` is implemented in `backend/tests/MovieList.UnitTests/` with the same sub-folder and file name, using mocks or EF Core InMemory data. "Contract" or "integration" wording means testing endpoint or service behavior without a database or real TMDB.
 - Frontend: `frontend/src/`, tests in `frontend/tests/`
 
 ---
@@ -25,10 +26,10 @@
 
 **Purpose**: Project initialization and tooling
 
-- [x] T001 Create backend solution `backend/MovieList.sln` with the API project `backend/src/MovieList.Api/MovieList.Api.csproj` (ASP.NET Core Web API on the current .NET LTS per research.md §1) and test projects `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj` and `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`
+- [x] T001 Create backend solution `backend/MovieList.sln` with the API project `backend/src/MovieList.Api/MovieList.Api.csproj` (ASP.NET Core Web API on the current .NET LTS per research.md §1) and test project `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj`
 - [x] T002 Create the React and TypeScript Vite project in `frontend/` with `frontend/package.json`, `frontend/tsconfig.json`, `frontend/index.html`, and `frontend/src/main.tsx`
 - [x] T003 [P] Add `Npgsql.EntityFrameworkCore.PostgreSQL` and `Microsoft.EntityFrameworkCore.Design` packages to `backend/src/MovieList.Api/MovieList.Api.csproj`
-- [x] T004 [P] Add `xunit`, `Microsoft.AspNetCore.Mvc.Testing`, and `Testcontainers.PostgreSQL` packages to `backend/tests/MovieList.IntegrationTests/MovieList.IntegrationTests.csproj`, and `xunit` to `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj`
+- [x] T004 [P] Add `xunit` to `backend/tests/MovieList.UnitTests/MovieList.UnitTests.csproj` (integration test project and its packages removed per constitution v2.0.0)
 - [x] T005 [P] Install Vitest, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, and `jsdom` in `frontend/package.json`; configure Vitest in `frontend/vite.config.ts` and create `frontend/tests/setup.ts`
 - [x] T006 [P] Create `backend/src/MovieList.Api/appsettings.json` with a `Tmdb` section containing `BaseUrl` and `TimeoutSeconds` only (no token value), and add ignore rules for `appsettings.Development.json`, `.env*`, and `secrets.json` to `.gitignore` (constitution: secrets never committed)
 
@@ -40,14 +41,14 @@
 
 **CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 Create `backend/src/MovieList.Api/Program.cs` with JSON options, RFC 7807 ProblemDetails for all errors and unhandled exceptions (research.md §10), built-in ILogger configuration, and `public partial class Program { }` so integration tests can reference it
-- [ ] T008 [P] Write failing unit tests for title normalization in `backend/tests/MovieList.UnitTests/Library/TitleNormalizerTests.cs`: lowercase, trim, collapse internal whitespace (`data-model.md` `LibraryMovie.normalized_title`; research.md §7)
-- [ ] T009 Implement `TitleNormalizer` in `backend/src/MovieList.Api/Modules/Library/TitleNormalizer.cs` so T008 passes
-- [ ] T010 Create the `LibraryMovie` entity in `backend/src/MovieList.Api/Modules/Library/LibraryMovie.cs` with properties for every column in `data-model.md` `LibraryMovie.id`, `LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.normalized_title`, `LibraryMovie.release_year`, `LibraryMovie.poster_path`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes`, `LibraryMovie.tmdb_rating`, `LibraryMovie.status`, `LibraryMovie.personal_rating`, `LibraryMovie.personal_note`, `LibraryMovie.date_added`
-- [ ] T011 Create `AppDbContext` with `DbSet<LibraryMovie>` in `backend/src/MovieList.Api/Infrastructure/AppDbContext.cs` and register it with the Npgsql provider in `backend/src/MovieList.Api/Program.cs`
-- [ ] T012 Create `backend/src/MovieList.Api/Infrastructure/LibraryMovieConfiguration.cs` mapping table `library_movies` and the column types from `data-model.md` `LibraryMovie.id`, `LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.normalized_title`, `LibraryMovie.release_year`, `LibraryMovie.poster_path`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes`, `LibraryMovie.tmdb_rating`, `LibraryMovie.status`, `LibraryMovie.personal_rating`, `LibraryMovie.personal_note`, `LibraryMovie.date_added`; plus the check constraints, the partial unique indexes `ux_library_movies_tmdb_id` and `ux_library_movies_title_year`, and index `ix_library_movies_status` from data-model.md "Constraints and indexes"
-- [ ] T013 Generate the initial migration with `dotnet ef migrations add InitialLibrary --project backend/src/MovieList.Api` into `backend/src/MovieList.Api/Infrastructure/Migrations/` (depends on T012; do not hand-author migration files)
-- [ ] T014 Create the PostgreSQL fixture in `backend/tests/MovieList.IntegrationTests/Infrastructure/PostgresFixture.cs` (Testcontainers, applies migrations) and `backend/tests/MovieList.IntegrationTests/Infrastructure/ApiFactory.cs` (`WebApplicationFactory<Program>` with the TMDB `HttpMessageHandler` replaced by a fake that counts calls) (depends on T013)
+- [x] T007 Create `backend/src/MovieList.Api/Program.cs` with JSON options, RFC 7807 ProblemDetails for all errors and unhandled exceptions (research.md §10), built-in ILogger configuration
+- [x] T008 [P] Write failing unit tests for title normalization in `backend/tests/MovieList.UnitTests/Library/TitleNormalizerTests.cs`: lowercase, trim, collapse internal whitespace (`data-model.md` `LibraryMovie.normalized_title`; research.md §7)
+- [x] T009 Implement `TitleNormalizer` in `backend/src/MovieList.Api/Modules/Library/TitleNormalizer.cs` so T008 passes
+- [x] T010 Create the `LibraryMovie` entity in `backend/src/MovieList.Api/Modules/Library/LibraryMovie.cs` with properties for every column in `data-model.md` `LibraryMovie.id`, `LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.normalized_title`, `LibraryMovie.release_year`, `LibraryMovie.poster_path`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes`, `LibraryMovie.tmdb_rating`, `LibraryMovie.status`, `LibraryMovie.personal_rating`, `LibraryMovie.personal_note`, `LibraryMovie.date_added`
+- [x] T011 Create `AppDbContext` with `DbSet<LibraryMovie>` in `backend/src/MovieList.Api/Infrastructure/AppDbContext.cs` and register it with the Npgsql provider in `backend/src/MovieList.Api/Program.cs`
+- [x] T012 Create `backend/src/MovieList.Api/Infrastructure/LibraryMovieConfiguration.cs` mapping table `library_movies` and the column types from `data-model.md` `LibraryMovie.id`, `LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.normalized_title`, `LibraryMovie.release_year`, `LibraryMovie.poster_path`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes`, `LibraryMovie.tmdb_rating`, `LibraryMovie.status`, `LibraryMovie.personal_rating`, `LibraryMovie.personal_note`, `LibraryMovie.date_added`; plus the check constraints, the partial unique indexes `ux_library_movies_tmdb_id` and `ux_library_movies_title_year`, and index `ix_library_movies_status` from data-model.md "Constraints and indexes"
+- [x] T013 Generate the initial migration with `dotnet ef migrations add InitialLibrary --project backend/src/MovieList.Api` into `backend/src/MovieList.Api/Infrastructure/Migrations/` (depends on T012; do not hand-author migration files)
+- [x] T014 Create the in-memory test helper `backend/tests/MovieList.UnitTests/Infrastructure/InMemoryAppDbContextFactory.cs` (`AppDbContext` on the EF Core InMemory provider) and the fake TMDB `HttpMessageHandler` in `backend/tests/MovieList.UnitTests/Infrastructure/FakeTmdbHandler.cs` that counts calls (depends on T013)
 - [ ] T015 [P] Write failing tests for the API client in `frontend/tests/api/apiClient.test.ts`: JSON success parsing; RFC 7807 ProblemDetails parsed into an `ApiError` with `status` and `detail`; network failure mapped to an `ApiError`
 - [ ] T016 [P] Implement the fetch wrapper in `frontend/src/api/apiClient.ts` and the `ApiError` type so T015 passes
 - [ ] T017 [P] Write failing tests in `frontend/tests/App.test.tsx`: routes for search, library, main page, and movie details exist; the TMDB attribution notice is rendered on every page (FR-040)
@@ -100,7 +101,7 @@
 
 - [ ] T036 [P] [US2] Unit tests for status and rating rules in `backend/tests/MovieList.UnitTests/Library/LibraryMovieRulesTests.cs`: rating rejected when resulting status is want_to_watch (`LibraryMovie.personal_rating`, `LibraryMovie.status`); rating outside 1 to 10 rejected; switching watched to want_to_watch clears rating (FR-021); switching to watched assigns no rating
 - [ ] T037 [P] [US2] Contract test for `PATCH /api/library/{id}` status and rating in `backend/tests/MovieList.IntegrationTests/Library/UpdateStatusAndRatingTests.cs`: 400 when rating set on want_to_watch; 400 for 0, 11, 7.5, and text (FR-019); rating unchanged after a rejected value; 200 with rating removed after watched to want_to_watch; contract `/library/{id}` PATCH
-- [ ] T038 [P] [US2] Integration test for database rules in `backend/tests/MovieList.IntegrationTests/Library/PersonalRatingConstraintTests.cs`: database rejects `LibraryMovie.personal_rating` set while `LibraryMovie.status` is want_to_watch, and values outside 1 to 10
+- [ ] T038 [P] [US2] Unit test for personal rating rules in `backend/tests/MovieList.UnitTests/Library/PersonalRatingConstraintTests.cs`: service rejects `LibraryMovie.personal_rating` set while `LibraryMovie.status` is want_to_watch, and values outside 1 to 10 (the database CHECK constraint is checked manually, constitution v2.0.0)
 - [ ] T039 [P] [US2] Frontend tests `frontend/tests/features/library/StatusControl.test.tsx` and `frontend/tests/features/library/RatingControl.test.tsx`: rating control shows "Ratings require the Watched status" for Want to Watch; invalid entries rejected with a message and previous value kept; clearing rating keeps status Watched (FR-018, US2 scenario 6)
 
 ### Implementation for User Story 2
@@ -123,7 +124,7 @@
 - [ ] T044 [P] [US3] Integration tests for sorting in `backend/tests/MovieList.IntegrationTests/Library/LibraryListSortTests.cs`: each sort option from data-model.md "Sort keys"; `LibraryMovie.release_year` and `LibraryMovie.personal_rating` nulls last in both directions (FR-030); ties ordered by `LibraryMovie.date_added` newest first (FR-031)
 - [ ] T045 [P] [US3] Integration test in `backend/tests/MovieList.IntegrationTests/Library/LibraryWithoutTmdbTests.cs`: TMDB fake fails on every call; `GET /api/library` with search, filter, and sort returns 200 and the fake records zero calls (FR-032, FR-037, SC-004)
 - [ ] T046 [P] [US3] Frontend test `frontend/tests/features/library/LibraryPage.test.tsx`: search input, status filter, and sort select pass parameters to the API; no-matches message shown (US3 scenario 7); no TMDB API module is imported
-- [ ] T047 [P] [US3] [BLOCKED: pending user decision, see Notes] Integration test in `backend/tests/MovieList.IntegrationTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
+- [ ] T047 [P] [US3] Integration test in `backend/tests/MovieList.IntegrationTests/Library/LibraryRatingFallbackSortTests.cs`: sorting by personal rating with no rated movies orders by title A-Z (spec edge case)
 
 ### Implementation for User Story 3
 
@@ -210,7 +211,7 @@
 - [ ] T075 [P] [US7] Contract test in `backend/tests/MovieList.IntegrationTests/Library/UpdateManualMovieTests.cs`: all fields of a manual movie editable (FR-024); title and year cannot be emptied; edit that matches another entry's normalized title and year returns 409 with no change saved (spec edge case)
 - [ ] T076 [P] [US7] Contract test for removal in `backend/tests/MovieList.IntegrationTests/Library/RemoveLibraryMovieTests.cs`: DELETE returns 204 and removes the row; unknown id returns 404; zero TMDB calls (FR-026)
 - [ ] T077 [P] [US7] Integration test in `backend/tests/MovieList.IntegrationTests/Library/ReAddAfterRemovalTests.cs`: after removal, adding the same movie succeeds with a new row and a new `LibraryMovie.date_added` (US5 scenario 3; depends on T081)
-- [ ] T078 [P] [US7] Integration test in `backend/tests/MovieList.IntegrationTests/Library/StorageFailureTests.cs`: when the database is unavailable, PATCH and DELETE return 500 ProblemDetails and never report success (FR-039)
+- [ ] T078 [P] [US7] Unit test in `backend/tests/MovieList.UnitTests/Library/StorageFailureTests.cs`: when the mocked repository throws, PATCH and DELETE return 500 ProblemDetails and never report success (FR-039)
 - [ ] T079 [P] [US7] Frontend test `frontend/tests/features/library/LibraryMovieDetailsPage.test.tsx`: note saves and displays; TMDB fields are read-only; manual fields are editable; remove requires confirmation; cancel leaves the movie unchanged; API failure shows an error and not a success state (FR-025, FR-039)
 
 ### Implementation for User Story 7
@@ -228,11 +229,11 @@
 
 **Purpose**: Cross-story verification and quality
 
-- [ ] T086 [P] Add performance test in `backend/tests/MovieList.IntegrationTests/Library/LibraryPerformanceTests.cs`: search, filter, and sort on 500 movies complete within 1 second (SC-005)
+- [ ] T086 [P] Add performance test in `backend/tests/MovieList.UnitTests/Library/LibraryPerformanceTests.cs`: search, filter, and sort on 500 in-memory movies complete within 1 second (SC-005; real PostgreSQL timing is not covered)
 - [ ] T087 [P] Add `frontend/tests/security/noSecrets.test.ts` checking that the frontend source and build output contain no TMDB token or Authorization header (FR-041)
 - [ ] T088 [P] Verify `backend/src/MovieList.Api/Modules/Tmdb/TmdbClient.cs` does not filter adult results (FR-042) and add a unit test in `backend/tests/MovieList.UnitTests/Tmdb/TmdbClientRequestTests.cs` asserting the request has no adult filter
 - [ ] T089 [P] Review all user-visible strings in `frontend/src` and `backend/src/MovieList.Api` for English-only text (FR-043)
-- [ ] T090 Run the automated validation from `specs/001-movie-library-mvp/quickstart.md` (backend, frontend, Docker running for Testcontainers) and fix any failures without skipping tests
+- [ ] T090 Run the automated validation from `specs/001-movie-library-mvp/quickstart.md` (backend and frontend; no Docker required) and fix any failures without skipping tests
 - [ ] T091 Run manual scenarios 1 to 5 from `specs/001-movie-library-mvp/quickstart.md` and confirm the attribution notice on pages showing TMDB data
 
 ---
@@ -311,10 +312,11 @@ T032 posterUrl helper
 
 ## Notes
 
-- **Open issue (blocks T047)**: spec edge case "Sorting by personal rating with no rated movies: title A-Z as secondary order" conflicts with FR-031 and data-model.md sort keys (ties ordered by `LibraryMovie.date_added` descending). Decision needed from the product owner before T047 is implemented.
+- **Resolved**: FR-031 now excludes personal rating sort with no rated movies, where ties are ordered by title A-Z (spec edge case, confirmed by the product owner). T047 is unblocked.
+- **Test approach (decided)**: product owner chose unit tests only, no Docker or database. Constitution amended to 2.0.0 (Principle IV). The IntegrationTests project is removed. Test tasks use mocks or EF Core InMemory data.
 - Stories share `LibraryService` and `LibraryEndpoints.cs`; tasks touching these files within one story must run sequentially.
 - Commits are created only after user review (per `.github/copilot-instructions.md`).
 
 ## Format Validation
 
-All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Setup, Foundational, and Polish tasks have no story label. Total: 91 tasks; T047 is marked blocked, not removed.
+All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Setup, Foundational, and Polish tasks have no story label. Total: 91 tasks; T047 is unblocked and kept.

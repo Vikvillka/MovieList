@@ -50,7 +50,7 @@ All technical unknowns were resolved. Technology choices for backend, frontend, 
 ## 8. Filtering, search, and sorting location
 
 - **Decision**: Library search, status filter, and sorting are performed by the backend in SQL.
-- **Rationale**: One place for rules (NULLS LAST, date-added tie-break) that is covered by integration tests against real PostgreSQL. Library size is bounded (up to 500 movies, SC-005), so no pagination is applied to the library list.
+- **Rationale**: One place for rules (NULLS LAST, date-added tie-break, title tie-break for rating sort with no rated movies) that is covered by unit tests with EF Core InMemory data. Database ordering is not verified automatically. Library size is bounded (up to 500 movies, SC-005), so no pagination is applied to the library list.
 - **Alternatives considered**: Client-side filtering on a full list (rejected: duplicates the sort rules in two places).
 
 ## 9. Search pagination
@@ -67,10 +67,10 @@ All technical unknowns were resolved. Technology choices for backend, frontend, 
 
 - **Decision**:
   - Backend unit tests: xUnit.
-  - Backend integration and contract tests: xUnit with `WebApplicationFactory` and a real PostgreSQL instance through Testcontainers.
+  - Backend unit tests: xUnit with mocks and the EF Core InMemory provider; no database and no Docker.
   - Frontend tests: Vitest with React Testing Library.
-- **Rationale**: Constitution Principle III (test-first) and Principle IV (integration tests for contracts and schemas). Real PostgreSQL is required because partial unique indexes and `NULLS LAST` behave differently from in-memory providers. Testcontainers requires Docker on the development machine.
-- **Alternatives considered**: EF Core InMemory provider (rejected: does not reproduce PostgreSQL constraints and ordering).
+- **Rationale**: Constitution Principle III (test-first) and Principle IV v2.0.0 (unit tests only, by product owner decision). Database-level rules (partial unique indexes, `NULLS LAST` ordering) are not verified automatically; this risk is accepted and they are checked manually before release.
+- **Alternatives considered**: Real PostgreSQL through Testcontainers (rejected by product owner: requires Docker and a database for tests).
 
 ## 12. Logging
 

@@ -84,7 +84,7 @@ Computed on read from `library_movies`:
 | `title_desc` | `title` | descending | n/a | `date_added` descending |
 | `year_desc` | `release_year` | descending | last | `date_added` descending |
 | `year_asc` | `release_year` | ascending | last | `date_added` descending |
-| `rating_desc` | `personal_rating` | descending | last | `date_added` descending |
+| `rating_desc` | `personal_rating` | descending | last | `date_added` descending; `title` ascending when no movie has a personal rating |
 | `added_desc` | `date_added` | descending | n/a | none |
 
 Each sort is implemented with `ORDER BY ... NULLS LAST`, so unrated and year-less movies appear at the end in either direction (FR-030).

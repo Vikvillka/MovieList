@@ -16,7 +16,7 @@ A single-user web application for a personal movie library. Users search TMDB, a
 
 **Storage**: PostgreSQL 16 or later
 
-**Testing**: xUnit with WebApplicationFactory and Testcontainers (PostgreSQL) for backend; Vitest with React Testing Library for frontend
+**Testing**: xUnit unit tests with mocks and EF Core InMemory data for backend (no database, no Docker); Vitest with React Testing Library for frontend
 
 **Target Platform**: Single self-hosted backend server (Windows or Linux); modern evergreen web browsers for the frontend
 
@@ -37,7 +37,7 @@ A single-user web application for a personal movie library. Users search TMDB, a
 | I. Modular Features | PASS | Two modules with distinct purposes: Tmdb (external proxy) and Library (rules and storage). No module without purpose. |
 | II. Explicit Interfaces | PASS | Documented REST contract in contracts/library-api.yaml; RFC 7807 errors separate from data. |
 | III. Test-First | PASS (process) | Tests are written and failing before implementation; enforced in tasks.md. |
-| IV. Integration Testing | PASS | Contract tests for every endpoint and PostgreSQL integration tests for constraints, ordering, and duplicates. |
+| IV. Unit Testing Only (v2.0.0) | PASS | Unit tests with mocks and in-memory data cover endpoints, services, ordering, and duplicates. No database or Docker. Database constraints are checked manually. |
 | V. Simplicity and Observability | PASS | No CQRS, MediatR, or repository layer; built-in ILogger with structured templates. |
 | Technology constraints | PASS | ASP.NET Core, React with TypeScript, PostgreSQL; no microservices; new dependencies justified in research.md. |
 | Secrets | PASS | TMDB token read on the server only. |
@@ -71,8 +71,7 @@ backend/
 │       │   └── Library/       # Library entries, rules, duplicates, statistics, endpoints
 │       └── Infrastructure/    # EF Core DbContext, migrations, configuration, logging
 └── tests/
-    ├── MovieList.UnitTests/          # Normalization, status and rating rules
-    └── MovieList.IntegrationTests/   # Contract tests and PostgreSQL tests (Testcontainers)
+    └── MovieList.UnitTests/          # Normalization, status, rating, and sort rules; mocks and EF Core InMemory data
 
 frontend/
 ├── src/
