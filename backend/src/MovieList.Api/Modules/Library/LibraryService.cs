@@ -7,6 +7,17 @@ namespace MovieList.Api.Modules.Library;
 
 public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvider clock)
 {
+    /// <summary>Lists library movies from the local database only; never calls TMDB.</summary>
+    public async Task<List<LibraryMovie>> ListAsync(string status, string? q, string sort, CancellationToken cancellationToken)
+    {
+        LibraryQuery.Validate(status, q, sort);
+
+        var filtered = LibraryQuery.Filter(db.LibraryMovies, status, q);
+        var anyRated = await filtered.AnyAsync(m => m.PersonalRating != null, cancellationToken);
+
+        return await LibraryQuery.Sort(filtered, sort, anyRated).ToListAsync(cancellationToken);
+    }
+
     /// <summary>Applies a status and rating update. Returns null when the id is unknown.</summary>
     public async Task<LibraryMovie?> UpdateAsync(Guid id, string? status, JsonElement personalRating, CancellationToken cancellationToken)
     {

@@ -8,9 +8,28 @@ public static class LibraryEndpoints
     public static IEndpointRouteBuilder MapLibraryEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/library").WithTags("Library");
+        group.MapGet("", ListLibraryMoviesAsync);
         group.MapPost("", AddTmdbMovieAsync);
         group.MapPatch("/{id:guid}", UpdateLibraryMovieAsync);
         return app;
+    }
+
+    public static async Task<Results<Ok<List<LibraryMovieDto>>, ProblemHttpResult>> ListLibraryMoviesAsync(
+        LibraryService library,
+        CancellationToken cancellationToken,
+        string status = "all",
+        string? q = null,
+        string sort = "added_desc")
+    {
+        try
+        {
+            var movies = await library.ListAsync(status, q, sort, cancellationToken);
+            return TypedResults.Ok(movies.Select(LibraryMovieDto.From).ToList());
+        }
+        catch (LibraryValidationException exception)
+        {
+            return TypedResults.Problem(title: "Invalid library query", detail: exception.Message, statusCode: 400);
+        }
     }
 
     public static async Task<Results<Created<LibraryMovieDto>, ProblemHttpResult>> AddTmdbMovieAsync(
