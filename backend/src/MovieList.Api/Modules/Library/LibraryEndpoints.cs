@@ -9,6 +9,7 @@ public static class LibraryEndpoints
     {
         var group = app.MapGroup("/api/library").WithTags("Library");
         group.MapPost("", AddTmdbMovieAsync);
+        group.MapPatch("/{id:guid}", UpdateLibraryMovieAsync);
         return app;
     }
 
@@ -36,6 +37,28 @@ public static class LibraryEndpoints
         catch (TmdbUnavailableException)
         {
             return TypedResults.Problem(title: "TMDB unavailable", detail: "TMDB cannot be reached right now. Try again later.", statusCode: 503);
+        }
+    }
+
+    public static async Task<Results<Ok<LibraryMovieDto>, ProblemHttpResult>> UpdateLibraryMovieAsync(
+        Guid id,
+        UpdateLibraryMovieRequest request,
+        LibraryService library,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var movie = await library.UpdateAsync(id, request.Status, request.PersonalRating, cancellationToken);
+            if (movie is null)
+            {
+                return TypedResults.Problem(title: "Movie not found", detail: $"No library movie with id {id}.", statusCode: 404);
+            }
+
+            return TypedResults.Ok(LibraryMovieDto.From(movie));
+        }
+        catch (LibraryValidationException exception)
+        {
+            return TypedResults.Problem(title: "Invalid library update", detail: exception.Message, statusCode: 400);
         }
     }
 }

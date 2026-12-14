@@ -1,3 +1,5 @@
+using System.Text.Json;
+using Microsoft.EntityFrameworkCore;
 using MovieList.Api.Infrastructure;
 using MovieList.Api.Modules.Tmdb;
 
@@ -5,6 +7,21 @@ namespace MovieList.Api.Modules.Library;
 
 public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvider clock)
 {
+    /// <summary>Applies a status and rating update. Returns null when the id is unknown.</summary>
+    public async Task<LibraryMovie?> UpdateAsync(Guid id, string? status, JsonElement personalRating, CancellationToken cancellationToken)
+    {
+        var movie = await db.LibraryMovies.FirstOrDefaultAsync(m => m.Id == id, cancellationToken);
+        if (movie is null)
+        {
+            return null;
+        }
+
+        LibraryMovieRules.ApplyUpdate(movie, status, personalRating);
+        await db.SaveChangesAsync(cancellationToken);
+
+        return movie;
+    }
+
     /// <summary>Adds a TMDB movie as want_to_watch. Returns null when TMDB does not know the id.</summary>
     public async Task<LibraryMovie?> AddFromTmdbAsync(int tmdbId, CancellationToken cancellationToken)
     {
