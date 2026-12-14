@@ -99,16 +99,16 @@
 
 ### Tests for User Story 2 (write first, must fail)
 
-- [ ] T036 [P] [US2] Unit tests for status and rating rules in `backend/tests/MovieList.UnitTests/Library/LibraryMovieRulesTests.cs`: rating rejected when resulting status is want_to_watch (`LibraryMovie.personal_rating`, `LibraryMovie.status`); rating outside 1 to 10 rejected; switching watched to want_to_watch clears rating (FR-021); switching to watched assigns no rating
-- [ ] T037 [P] [US2] Contract test for `PATCH /api/library/{id}` status and rating in `backend/tests/MovieList.UnitTests/Library/UpdateStatusAndRatingTests.cs`: 400 when rating set on want_to_watch; 400 for 0, 11, 7.5, and text (FR-019); rating unchanged after a rejected value; 200 with rating removed after watched to want_to_watch; contract `/library/{id}` PATCH
-- [ ] T038 [P] [US2] Unit test for personal rating rules in `backend/tests/MovieList.UnitTests/Library/PersonalRatingConstraintTests.cs`: service rejects `LibraryMovie.personal_rating` set while `LibraryMovie.status` is want_to_watch, and values outside 1 to 10 (the database CHECK constraint is checked manually, constitution v2.0.0)
-- [ ] T039 [P] [US2] Frontend tests `frontend/tests/features/library/StatusControl.test.tsx` and `frontend/tests/features/library/RatingControl.test.tsx`: rating control shows "Ratings require the Watched status" for Want to Watch; invalid entries rejected with a message and previous value kept; clearing rating keeps status Watched (FR-018, US2 scenario 6)
+- [X] T036 [P] [US2] Unit tests for status and rating rules in `backend/tests/MovieList.UnitTests/Library/LibraryMovieRulesTests.cs`: rating rejected when resulting status is want_to_watch (`LibraryMovie.personal_rating`, `LibraryMovie.status`); rating outside 1 to 10 rejected; switching watched to want_to_watch clears rating (FR-021); switching to watched assigns no rating
+- [X] T037 [P] [US2] Contract test for `PATCH /api/library/{id}` status and rating in `backend/tests/MovieList.UnitTests/Library/UpdateStatusAndRatingTests.cs`: 400 when rating set on want_to_watch; 400 for 0, 11, 7.5, and text (FR-019); rating unchanged after a rejected value; 200 with rating removed after watched to want_to_watch; contract `/library/{id}` PATCH
+- [X] T038 [P] [US2] Unit test for personal rating rules in `backend/tests/MovieList.UnitTests/Library/PersonalRatingConstraintTests.cs`: service rejects `LibraryMovie.personal_rating` set while `LibraryMovie.status` is want_to_watch, and values outside 1 to 10 (the database CHECK constraint is checked manually, constitution v2.0.0)
+- [X] T039 [P] [US2] Frontend tests `frontend/tests/features/library/StatusControl.test.tsx` and `frontend/tests/features/library/RatingControl.test.tsx`: rating control shows "Ratings require the Watched status" for Want to Watch; invalid entries rejected with a message and previous value kept; clearing rating keeps status Watched (FR-018, US2 scenario 6)
 
 ### Implementation for User Story 2
 
-- [ ] T040 [US2] Implement `LibraryMovieRules` in `backend/src/MovieList.Api/Modules/Library/LibraryMovieRules.cs` so T036 passes (`LibraryMovie.status`, `LibraryMovie.personal_rating`)
-- [ ] T041 [US2] Implement the status and rating update in `LibraryService` and `PATCH /api/library/{id}` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs`; reject non-integer JSON values with 400 ProblemDetails (depends on T040)
-- [ ] T042 [P] [US2] Implement `frontend/src/features/library/StatusControl.tsx` and `frontend/src/features/library/RatingControl.tsx` (whole numbers 1 to 10, validation message, clear action) and `updateLibraryMovie` in `frontend/src/api/libraryApi.ts` (depends on T039)
+- [X] T040 [US2] Implement `LibraryMovieRules` in `backend/src/MovieList.Api/Modules/Library/LibraryMovieRules.cs` so T036 passes (`LibraryMovie.status`, `LibraryMovie.personal_rating`)
+- [X] T041 [US2] Implement the status and rating update in `LibraryService` and `PATCH /api/library/{id}` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs`; reject non-integer JSON values with 400 ProblemDetails (depends on T040)
+- [X] T042 [P] [US2] Implement `frontend/src/features/library/StatusControl.tsx` and `frontend/src/features/library/RatingControl.tsx` (whole numbers 1 to 10, validation message, clear action) and `updateLibraryMovie` in `frontend/src/api/libraryApi.ts` (depends on T039)
 
 ---
 
