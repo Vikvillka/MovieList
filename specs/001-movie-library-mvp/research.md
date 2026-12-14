@@ -79,8 +79,8 @@ All technical unknowns were resolved. Technology choices for backend, frontend, 
 
 ## 13. Frontend state and HTTP
 
-- **Decision**: Plain `fetch` wrapped in a small API client module; React state with hooks. No state-management or data-fetching library.
-- **Rationale**: The app has a few screens and no shared cache requirements (YAGNI). Avoids an extra dependency.
+- **Decision**: Plain `fetch` wrapped in a small API client module; React state with hooks. No state-management or data-fetching library. Routing uses `react-router-dom` (v7).
+- **Rationale**: The app has a few screens and no shared cache requirements (YAGNI), so no data-fetching library. Routing needs parameterized paths (`/tmdb/:tmdbId`, `/library/:id`); `react-router-dom` is the standard React routing library, and a hand-written router would be more code to maintain than one dependency.
 
 ## 14. Language
 

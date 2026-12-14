@@ -1,0 +1,43 @@
+import { cleanup, render, screen } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
+import { afterEach, describe, expect, it } from 'vitest'
+import App from '../src/App'
+
+const routes: Array<[path: string, heading: string]> = [
+  ['/', 'Main page'],
+  ['/search', 'Search'],
+  ['/tmdb/603', 'Movie details'],
+  ['/library', 'Library'],
+  ['/library/42', 'Library movie details'],
+]
+
+const ATTRIBUTION = 'This product uses the TMDB API but is not endorsed or certified by TMDB.'
+
+// Automatic cleanup needs vitest globals, which are disabled in vite.config.ts.
+afterEach(() => {
+  cleanup()
+})
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  )
+}
+
+describe('App routes', () => {
+  it.each(routes)('renders the page for %s', (path, heading) => {
+    renderAt(path)
+
+    expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument()
+  })
+})
+
+describe('TMDB attribution', () => {
+  it.each(routes)('is rendered on %s', (path) => {
+    renderAt(path)
+
+    expect(screen.getByText(ATTRIBUTION)).toBeInTheDocument()
+  })
+})

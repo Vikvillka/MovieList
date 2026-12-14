@@ -49,10 +49,10 @@
 - [x] T012 Create `backend/src/MovieList.Api/Infrastructure/LibraryMovieConfiguration.cs` mapping table `library_movies` and the column types from `data-model.md` `LibraryMovie.id`, `LibraryMovie.source`, `LibraryMovie.tmdb_id`, `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.normalized_title`, `LibraryMovie.release_year`, `LibraryMovie.poster_path`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes`, `LibraryMovie.tmdb_rating`, `LibraryMovie.status`, `LibraryMovie.personal_rating`, `LibraryMovie.personal_note`, `LibraryMovie.date_added`; plus the check constraints, the partial unique indexes `ux_library_movies_tmdb_id` and `ux_library_movies_title_year`, and index `ix_library_movies_status` from data-model.md "Constraints and indexes"
 - [x] T013 Generate the initial migration with `dotnet ef migrations add InitialLibrary --project backend/src/MovieList.Api` into `backend/src/MovieList.Api/Infrastructure/Migrations/` (depends on T012; do not hand-author migration files)
 - [x] T014 Create the in-memory test helper `backend/tests/MovieList.UnitTests/Infrastructure/InMemoryAppDbContextFactory.cs` (`AppDbContext` on the EF Core InMemory provider) and the fake TMDB `HttpMessageHandler` in `backend/tests/MovieList.UnitTests/Infrastructure/FakeTmdbHandler.cs` that counts calls (depends on T013)
-- [ ] T015 [P] Write failing tests for the API client in `frontend/tests/api/apiClient.test.ts`: JSON success parsing; RFC 7807 ProblemDetails parsed into an `ApiError` with `status` and `detail`; network failure mapped to an `ApiError`
-- [ ] T016 [P] Implement the fetch wrapper in `frontend/src/api/apiClient.ts` and the `ApiError` type so T015 passes
-- [ ] T017 [P] Write failing tests in `frontend/tests/App.test.tsx`: routes for search, library, main page, and movie details exist; the TMDB attribution notice is rendered on every page (FR-040)
-- [ ] T018 Implement the app shell in `frontend/src/App.tsx` (routes `/`, `/search`, `/tmdb/:tmdbId`, `/library`, `/library/:id`), navigation, and `frontend/src/shared/TmdbAttribution.tsx` so T017 passes (depends on T016)
+- [x] T015 [P] Write failing tests for the API client in `frontend/tests/api/apiClient.test.ts`: JSON success parsing; RFC 7807 ProblemDetails parsed into an `ApiError` with `status` and `detail`; network failure mapped to an `ApiError`
+- [x] T016 [P] Implement the fetch wrapper in `frontend/src/api/apiClient.ts` and the `ApiError` type so T015 passes
+- [x] T017 [P] Write failing tests in `frontend/tests/App.test.tsx`: routes for search, library, main page, and movie details exist; the TMDB attribution notice is rendered on every page (FR-040)
+- [x] T018 Implement the app shell in `frontend/src/App.tsx` (routes `/`, `/search`, `/tmdb/:tmdbId`, `/library`, `/library/:id`), navigation, and `frontend/src/shared/TmdbAttribution.tsx` so T017 passes (depends on T016)
 
 **Checkpoint**: Foundation ready. User story work can begin.
 
