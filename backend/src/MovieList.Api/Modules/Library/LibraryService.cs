@@ -48,4 +48,32 @@ public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvid
 
         return libraryMovie;
     }
+
+    /// <summary>Adds a user-entered movie as want_to_watch. Invalid input throws <see cref="LibraryValidationException"/>.</summary>
+    public async Task<LibraryMovie> AddManualAsync(ManualMovieInput input, CancellationToken cancellationToken)
+    {
+        input.Validate();
+
+        var title = input.Title!.Trim();
+        var movie = new LibraryMovie
+        {
+            Id = Guid.NewGuid(),
+            Source = "manual",
+            Title = title,
+            OriginalTitle = input.OriginalTitle?.Trim(),
+            NormalizedTitle = TitleNormalizer.Normalize(title),
+            ReleaseYear = (short)input.ReleaseYear!.Value,
+            Overview = input.Overview,
+            Genres = input.Genres,
+            RuntimeMinutes = input.RuntimeMinutes,
+            Status = LibraryMovieRules.WantToWatch,
+            PersonalNote = input.PersonalNote,
+            DateAdded = clock.GetUtcNow(),
+        };
+
+        db.LibraryMovies.Add(movie);
+        await db.SaveChangesAsync(cancellationToken);
+
+        return movie;
+    }
 }

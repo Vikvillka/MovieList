@@ -10,6 +10,7 @@ public static class LibraryEndpoints
         var group = app.MapGroup("/api/library").WithTags("Library");
         group.MapGet("", ListLibraryMoviesAsync);
         group.MapPost("", AddTmdbMovieAsync);
+        group.MapPost("/manual", AddManualMovieAsync);
         group.MapPatch("/{id:guid}", UpdateLibraryMovieAsync);
         return app;
     }
@@ -56,6 +57,23 @@ public static class LibraryEndpoints
         catch (TmdbUnavailableException)
         {
             return TypedResults.Problem(title: "TMDB unavailable", detail: "TMDB cannot be reached right now. Try again later.", statusCode: 503);
+        }
+    }
+
+    public static async Task<Results<Created<LibraryMovieDto>, ProblemHttpResult>> AddManualMovieAsync(
+        ManualMovieInput input,
+        LibraryService library,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            var movie = await library.AddManualAsync(input, cancellationToken);
+            var dto = LibraryMovieDto.From(movie);
+            return TypedResults.Created($"/api/library/{dto.Id}", dto);
+        }
+        catch (LibraryValidationException exception)
+        {
+            return TypedResults.Problem(title: "Invalid manual movie", detail: exception.Message, statusCode: 400);
         }
     }
 

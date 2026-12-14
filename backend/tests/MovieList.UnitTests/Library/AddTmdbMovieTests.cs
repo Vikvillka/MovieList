@@ -120,9 +120,4 @@ public class AddTmdbMovieTests
         var problem = Assert.IsType<ProblemHttpResult>(result);
         Assert.Equal(expectedStatus, problem.StatusCode);
     }
-
-    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
-    {
-        public override DateTimeOffset GetUtcNow() => now;
-    }
 }
