@@ -143,16 +143,16 @@
 
 ### Tests for User Story 4 (write first, must fail)
 
-- [ ] T052 [P] [US4] Contract test for `POST /api/library/manual` in `backend/tests/MovieList.UnitTests/Library/AddManualMovieTests.cs`: 201 with source manual, tmdbId null, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.status`); 400 when `LibraryMovie.title` or `LibraryMovie.release_year` is missing (FR-010); 400 for year outside 1880 to 2100; 201 when all optional fields are omitted
-- [ ] T053 [P] [US4] Frontend test `frontend/tests/features/search/ManualAddForm.test.tsx`: save is blocked and missing title or year indicated; valid input submits; the manual path is offered when search returns no results and when TMDB is unavailable (US4 scenarios 1 to 3)
+- [X] T052 [P] [US4] Contract test for `POST /api/library/manual` in `backend/tests/MovieList.UnitTests/Library/AddManualMovieTests.cs`: 201 with source manual, tmdbId null, status want_to_watch (`LibraryMovie.source`, `LibraryMovie.status`); 400 when `LibraryMovie.title` or `LibraryMovie.release_year` is missing (FR-010); 400 for year outside 1880 to 2100; 201 when all optional fields are omitted
+- [X] T053 [P] [US4] Frontend test `frontend/tests/features/search/ManualAddForm.test.tsx`: save is blocked and missing title or year indicated; valid input submits; the manual path is offered when search returns no results and when TMDB is unavailable (US4 scenarios 1 to 3)
 
 ### Implementation for User Story 4
 
-- [ ] T054 [US4] Create `ManualMovieInput` with validation in `backend/src/MovieList.Api/Modules/Library/ManualMovieInput.cs` (`LibraryMovie.title` 1 to 300 characters, `LibraryMovie.release_year` 1880 to 2100, `LibraryMovie.original_title` up to 300, `LibraryMovie.runtime_minutes` positive when present)
-- [ ] T055 [US4] Implement `LibraryService.AddManualAsync` in `backend/src/MovieList.Api/Modules/Library/LibraryService.cs`: set `LibraryMovie.source` to manual, `LibraryMovie.tmdb_id` null, `LibraryMovie.normalized_title`, status want_to_watch, `LibraryMovie.date_added` (FR-011) (depends on T009, T054)
-- [ ] T056 [US4] Implement `POST /api/library/manual` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` (depends on T055)
-- [ ] T057 [P] [US4] Implement `addManualMovie` in `frontend/src/api/libraryApi.ts` and `frontend/src/features/search/ManualAddForm.tsx`
-- [ ] T058 [US4] Show the "Add manually" action in `frontend/src/features/search/SearchPage.tsx` when results are empty or TMDB is unavailable (depends on T057, T033)
+- [X] T054 [US4] Create `ManualMovieInput` with validation in `backend/src/MovieList.Api/Modules/Library/ManualMovieInput.cs` (`LibraryMovie.title` 1 to 300 characters, `LibraryMovie.release_year` 1880 to 2100, `LibraryMovie.original_title` up to 300, `LibraryMovie.runtime_minutes` positive when present)
+- [X] T055 [US4] Implement `LibraryService.AddManualAsync` in `backend/src/MovieList.Api/Modules/Library/LibraryService.cs`: set `LibraryMovie.source` to manual, `LibraryMovie.tmdb_id` null, `LibraryMovie.normalized_title`, status want_to_watch, `LibraryMovie.date_added` (FR-011) (depends on T009, T054)
+- [X] T056 [US4] Implement `POST /api/library/manual` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` (depends on T055)
+- [X] T057 [P] [US4] Implement `addManualMovie` in `frontend/src/api/libraryApi.ts` and `frontend/src/features/search/ManualAddForm.tsx`
+- [X] T058 [US4] Show the "Add manually" action in `frontend/src/features/search/SearchPage.tsx` when results are empty or TMDB is unavailable (depends on T057, T033)
 
 ---
 
