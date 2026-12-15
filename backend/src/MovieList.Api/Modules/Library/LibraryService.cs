@@ -1,5 +1,6 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using MovieList.Api.Infrastructure;
 using MovieList.Api.Modules.Tmdb;
 
@@ -36,6 +37,11 @@ public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvid
     /// <summary>Adds a TMDB movie as want_to_watch. Returns null when TMDB does not know the id.</summary>
     public async Task<LibraryMovie?> AddFromTmdbAsync(int tmdbId, CancellationToken cancellationToken)
     {
+        if (await db.LibraryMovies.AnyAsync(m => m.TmdbId == tmdbId, cancellationToken))
+        {
+            throw new LibraryConflictException("This movie is already in your library.");
+        }
+
         var movie = await tmdb.GetMovieAsync(tmdbId, cancellationToken);
         if (movie is null)
         {
@@ -43,8 +49,8 @@ public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvid
         }
 
         var libraryMovie = TmdbMovieMapper.ToLibraryMovie(movie, Guid.NewGuid(), clock.GetUtcNow());
-        db.LibraryMovies.Add(libraryMovie);
-        await db.SaveChangesAsync(cancellationToken);
+        await EnsureTitleYearAvailableAsync(libraryMovie.NormalizedTitle, libraryMovie.ReleaseYear, cancellationToken);
+        await SaveNewAsync(libraryMovie, cancellationToken);
 
         return libraryMovie;
     }
@@ -71,9 +77,37 @@ public sealed class LibraryService(AppDbContext db, ITmdbClient tmdb, TimeProvid
             DateAdded = clock.GetUtcNow(),
         };
 
-        db.LibraryMovies.Add(movie);
-        await db.SaveChangesAsync(cancellationToken);
+        await EnsureTitleYearAvailableAsync(movie.NormalizedTitle, movie.ReleaseYear, cancellationToken);
+        await SaveNewAsync(movie, cancellationToken);
 
         return movie;
+    }
+
+    /// <summary>Rejects a title and year already held by any source. A null year never conflicts, matching the unique index.</summary>
+    private async Task EnsureTitleYearAvailableAsync(string normalizedTitle, short? releaseYear, CancellationToken cancellationToken)
+    {
+        if (releaseYear is null)
+        {
+            return;
+        }
+
+        if (await db.LibraryMovies.AnyAsync(m => m.NormalizedTitle == normalizedTitle && m.ReleaseYear == releaseYear, cancellationToken))
+        {
+            throw new LibraryConflictException("A movie with the same title and release year is already in your library.");
+        }
+    }
+
+    /// <summary>Inserts a new movie. A unique-index violation from a concurrent insert maps to a conflict.</summary>
+    private async Task SaveNewAsync(LibraryMovie movie, CancellationToken cancellationToken)
+    {
+        db.LibraryMovies.Add(movie);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (exception.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            throw new LibraryConflictException("This movie is already in your library.");
+        }
     }
 }

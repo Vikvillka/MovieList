@@ -54,6 +54,10 @@ public static class LibraryEndpoints
             var dto = LibraryMovieDto.From(movie);
             return TypedResults.Created($"/api/library/{dto.Id}", dto);
         }
+        catch (LibraryConflictException exception)
+        {
+            return TypedResults.Problem(title: "Movie already in library", detail: exception.Message, statusCode: 409);
+        }
         catch (TmdbUnavailableException)
         {
             return TypedResults.Problem(title: "TMDB unavailable", detail: "TMDB cannot be reached right now. Try again later.", statusCode: 503);
@@ -70,6 +74,10 @@ public static class LibraryEndpoints
             var movie = await library.AddManualAsync(input, cancellationToken);
             var dto = LibraryMovieDto.From(movie);
             return TypedResults.Created($"/api/library/{dto.Id}", dto);
+        }
+        catch (LibraryConflictException exception)
+        {
+            return TypedResults.Problem(title: "Movie already in library", detail: exception.Message, statusCode: 409);
         }
         catch (LibraryValidationException exception)
         {
