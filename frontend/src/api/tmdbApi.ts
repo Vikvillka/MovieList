@@ -8,9 +8,10 @@ export interface TmdbSearchResult {
   posterPath: string | null
   overview: string | null
   tmdbRating: number | null
+  inLibrary: boolean
 }
 
-export interface TmdbMovie extends TmdbSearchResult {
+export interface TmdbMovie extends Omit<TmdbSearchResult, 'inLibrary'> {
   genres: string[]
   runtimeMinutes: number | null
 }

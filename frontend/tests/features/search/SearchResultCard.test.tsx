@@ -17,6 +17,7 @@ const movie: TmdbSearchResult = {
   posterPath: '/matrix.jpg',
   overview: 'A hacker learns the truth.',
   tmdbRating: 8.2,
+  inLibrary: false,
 }
 
 function renderCard(result: TmdbSearchResult) {
@@ -66,6 +67,15 @@ describe('SearchResultCard', () => {
     renderCard(movie)
 
     expect(screen.getByTestId('release-year')).toHaveTextContent('1999')
+  })
+
+  it('shows the In library badge only for movies already in the library', () => {
+    const { unmount } = renderCard(movie)
+    expect(screen.queryByText('In library')).not.toBeInTheDocument()
+    unmount()
+
+    renderCard({ ...movie, inLibrary: true })
+    expect(screen.getByText('In library')).toBeInTheDocument()
   })
 
   it('omits the rating when it is missing', () => {

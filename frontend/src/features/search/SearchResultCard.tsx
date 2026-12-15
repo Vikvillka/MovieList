@@ -20,6 +20,7 @@ export function SearchResultCard({ result }: SearchResultCardProps) {
       <h2>
         <Link to={`/tmdb/${result.tmdbId}`}>{result.title}</Link>
       </h2>
+      {result.inLibrary && <p>In library</p>}
       {result.releaseYear !== null && <p data-testid="release-year">{result.releaseYear}</p>}
       {result.tmdbRating !== null && <p data-testid="rating">Rating: {result.tmdbRating}</p>}
       {overview && <p data-testid="overview">{overview}</p>}
