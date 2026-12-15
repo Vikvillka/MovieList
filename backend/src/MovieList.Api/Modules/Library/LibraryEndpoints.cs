@@ -9,6 +9,7 @@ public static class LibraryEndpoints
     {
         var group = app.MapGroup("/api/library").WithTags("Library");
         group.MapGet("", ListLibraryMoviesAsync);
+        group.MapGet("/stats", GetStatisticsAsync);
         group.MapPost("", AddTmdbMovieAsync);
         group.MapPost("/manual", AddManualMovieAsync);
         group.MapPatch("/{id:guid}", UpdateLibraryMovieAsync);
@@ -32,6 +33,11 @@ public static class LibraryEndpoints
             return TypedResults.Problem(title: "Invalid library query", detail: exception.Message, statusCode: 400);
         }
     }
+
+    public static async Task<Ok<LibraryStatistics>> GetStatisticsAsync(
+        LibraryStatisticsQuery query,
+        CancellationToken cancellationToken) =>
+        TypedResults.Ok(await query.GetAsync(cancellationToken));
 
     public static async Task<Results<Created<LibraryMovieDto>, ProblemHttpResult>> AddTmdbMovieAsync(
         AddTmdbMovieRequest request,

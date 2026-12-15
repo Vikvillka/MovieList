@@ -18,6 +18,7 @@ public class Program
             options.UseNpgsql(builder.Configuration.GetConnectionString("MovieList")));
 
         builder.Services.AddScoped<LibraryService>();
+        builder.Services.AddScoped<LibraryStatisticsQuery>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddOptions<TmdbOptions>().BindConfiguration(TmdbOptions.SectionName);
         builder.Services.AddHttpClient<ITmdbClient, TmdbClient>((services, client) =>
