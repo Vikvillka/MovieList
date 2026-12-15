@@ -205,22 +205,22 @@
 
 ### Tests for User Story 7 (write first, must fail)
 
-- [ ] T073 [P] [US7] Contract test for note updates in `backend/tests/MovieList.UnitTests/Library/UpdatePersonalNoteTests.cs`: set, change, and clear `LibraryMovie.personal_note` through PATCH with null (FR-023)
-- [ ] T074 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateTmdbMovieTests.cs`: PATCH of `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, or `LibraryMovie.runtime_minutes` on a tmdb movie returns 400 (FR-024)
-- [ ] T075 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateManualMovieTests.cs`: all fields of a manual movie editable (FR-024); title and year cannot be emptied; edit that matches another entry's normalized title and year returns 409 with no change saved (spec edge case)
-- [ ] T076 [P] [US7] Contract test for removal in `backend/tests/MovieList.UnitTests/Library/RemoveLibraryMovieTests.cs`: DELETE returns 204 and removes the row; unknown id returns 404; zero TMDB calls (FR-026)
-- [ ] T077 [P] [US7] Integration test in `backend/tests/MovieList.UnitTests/Library/ReAddAfterRemovalTests.cs`: after removal, adding the same movie succeeds with a new row and a new `LibraryMovie.date_added` (US5 scenario 3; depends on T081)
-- [ ] T078 [P] [US7] Unit test in `backend/tests/MovieList.UnitTests/Library/StorageFailureTests.cs`: when the mocked repository throws, PATCH and DELETE return 500 ProblemDetails and never report success (FR-039)
-- [ ] T079 [P] [US7] Frontend test `frontend/tests/features/library/LibraryMovieDetailsPage.test.tsx`: note saves and displays; TMDB fields are read-only; manual fields are editable; remove requires confirmation; cancel leaves the movie unchanged; API failure shows an error and not a success state (FR-025, FR-039)
+- [X] T073 [P] [US7] Contract test for note updates in `backend/tests/MovieList.UnitTests/Library/UpdatePersonalNoteTests.cs`: set, change, and clear `LibraryMovie.personal_note` through PATCH with null (FR-023)
+- [X] T074 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateTmdbMovieTests.cs`: PATCH of `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, or `LibraryMovie.runtime_minutes` on a tmdb movie returns 400 (FR-024)
+- [X] T075 [P] [US7] Contract test in `backend/tests/MovieList.UnitTests/Library/UpdateManualMovieTests.cs`: all fields of a manual movie editable (FR-024); title and year cannot be emptied; edit that matches another entry's normalized title and year returns 409 with no change saved (spec edge case)
+- [X] T076 [P] [US7] Contract test for removal in `backend/tests/MovieList.UnitTests/Library/RemoveLibraryMovieTests.cs`: DELETE returns 204 and removes the row; unknown id returns 404; zero TMDB calls (FR-026)
+- [X] T077 [P] [US7] Integration test in `backend/tests/MovieList.UnitTests/Library/ReAddAfterRemovalTests.cs`: after removal, adding the same movie succeeds with a new row and a new `LibraryMovie.date_added` (US5 scenario 3; depends on T081)
+- [X] T078 [P] [US7] Unit test in `backend/tests/MovieList.UnitTests/Library/StorageFailureTests.cs`: when the mocked repository throws, PATCH and DELETE return 500 ProblemDetails and never report success (FR-039)
+- [X] T079 [P] [US7] Frontend test `frontend/tests/features/library/LibraryMovieDetailsPage.test.tsx`: note saves and displays; TMDB fields are read-only; manual fields are editable; remove requires confirmation; cancel leaves the movie unchanged; API failure shows an error and not a success state (FR-025, FR-039)
 
 ### Implementation for User Story 7
 
-- [ ] T080 [US7] Extend `LibraryService.UpdateAsync` in `backend/src/MovieList.Api/Modules/Library/LibraryService.cs` to update `LibraryMovie.personal_note`; for manual movies update `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes` and recompute `LibraryMovie.normalized_title` with the duplicate check; reject TMDB-sourced fields with 400 (FR-024) (depends on T073, T074, T075)
-- [ ] T081 [US7] Implement `LibraryService.RemoveAsync` and `DELETE /api/library/{id}` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` returning 204 or 404 (FR-025, FR-026) (depends on T076)
-- [ ] T082 [US7] Log and rethrow non-duplicate database failures from `LibraryService` so ProblemDetails 500 is returned with a structured ILogger entry (FR-039, constitution Principle V) (depends on T078)
-- [ ] T083 [P] [US7] Implement `frontend/src/shared/ConfirmDialog.tsx` for removal confirmation
-- [ ] T084 [US7] Implement `frontend/src/features/library/LibraryMovieDetailsPage.tsx` with note editor, manual-field edit form (TMDB fields read-only), status and rating controls, and remove action with `ConfirmDialog`; show failure messages on API errors (depends on T079, T042, T083, T080, T081)
-- [ ] T085 [P] [US7] Implement `updateLibraryMovie` and `deleteLibraryMovie` in `frontend/src/api/libraryApi.ts`, and a `getLibraryMovie` call (depends on T084 test T079)
+- [X] T080 [US7] Extend `LibraryService.UpdateAsync` in `backend/src/MovieList.Api/Modules/Library/LibraryService.cs` to update `LibraryMovie.personal_note`; for manual movies update `LibraryMovie.title`, `LibraryMovie.original_title`, `LibraryMovie.release_year`, `LibraryMovie.overview`, `LibraryMovie.genres`, `LibraryMovie.runtime_minutes` and recompute `LibraryMovie.normalized_title` with the duplicate check; reject TMDB-sourced fields with 400 (FR-024) (depends on T073, T074, T075)
+- [X] T081 [US7] Implement `LibraryService.RemoveAsync` and `GET /api/library/{id}` and `DELETE /api/library/{id}` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` returning 204 or 404 (FR-025, FR-026) (depends on T076)
+- [X] T082 [US7] Log and rethrow non-duplicate database failures from `LibraryService` so ProblemDetails 500 is returned with a structured ILogger entry (FR-039, constitution Principle V) (depends on T078)
+- [X] T083 [P] [US7] Implement `frontend/src/shared/ConfirmDialog.tsx` for removal confirmation
+- [X] T084 [US7] Implement `frontend/src/features/library/LibraryMovieDetailsPage.tsx` with note editor, manual-field edit form (TMDB fields read-only), status and rating controls, and remove action with `ConfirmDialog`; show failure messages on API errors (depends on T079, T042, T083, T080, T081)
+- [X] T085 [P] [US7] Implement `updateLibraryMovie` and `deleteLibraryMovie` in `frontend/src/api/libraryApi.ts`, and a `getLibraryMovie` call (depends on T084 test T079)
 
 ---
 
