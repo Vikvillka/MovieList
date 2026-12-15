@@ -45,6 +45,19 @@ describe('LibraryPage', () => {
     )
   })
 
+  it('waits for typing to pause before sending the search text', async () => {
+    const user = userEvent.setup()
+    render(<LibraryPage />)
+    await waitFor(() => expect(listLibraryMovies).toHaveBeenCalledTimes(1))
+
+    await user.type(screen.getByRole('searchbox', { name: 'Search library' }), 'matrix')
+
+    await waitFor(() =>
+      expect(listLibraryMovies).toHaveBeenLastCalledWith({ status: 'all', q: 'matrix', sort: 'added_desc' }),
+    )
+    expect(listLibraryMovies).toHaveBeenCalledTimes(2)
+  })
+
   it('passes the status and sort selections to the API', async () => {
     const user = userEvent.setup()
     render(<LibraryPage />)

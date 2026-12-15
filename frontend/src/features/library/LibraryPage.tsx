@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { listLibraryMovies, type LibraryMovie } from '../../api/libraryApi'
+import { useDebouncedValue } from '../../shared/useDebouncedValue'
 import { LibraryFilters } from './LibraryFilters'
+
+const SEARCH_DEBOUNCE_MS = 300
 
 interface LibraryQueryState {
   status: string
@@ -16,6 +19,7 @@ interface LoadedLibrary {
 
 export function LibraryPage() {
   const [search, setSearch] = useState('')
+  const debouncedSearch = useDebouncedValue(search, SEARCH_DEBOUNCE_MS)
   const [status, setStatus] = useState('all')
   const [sort, setSort] = useState('added_desc')
   const [loaded, setLoaded] = useState<LoadedLibrary | null>(null)
@@ -24,10 +28,10 @@ export function LibraryPage() {
   useEffect(() => {
     // Ignore responses for queries that were replaced before they finished.
     let ignore = false
-    listLibraryMovies({ status, q: search, sort })
+    listLibraryMovies({ status, q: debouncedSearch, sort })
       .then((movies) => {
         if (!ignore) {
-          setLoaded({ query: { status, q: search, sort }, movies })
+          setLoaded({ query: { status, q: debouncedSearch, sort }, movies })
           setError(null)
         }
       })
@@ -39,10 +43,13 @@ export function LibraryPage() {
     return () => {
       ignore = true
     }
-  }, [status, search, sort])
+  }, [status, debouncedSearch, sort])
 
   const isCurrent =
-    loaded !== null && loaded.query.status === status && loaded.query.q === search && loaded.query.sort === sort
+    loaded !== null &&
+    loaded.query.status === status &&
+    loaded.query.q === debouncedSearch &&
+    loaded.query.sort === sort
 
   return (
     <section>
