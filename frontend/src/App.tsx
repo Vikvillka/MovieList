@@ -1,4 +1,5 @@
 import { Link, Route, Routes } from 'react-router-dom'
+import { LibraryPage } from './features/library/LibraryPage'
 import { SearchPage } from './features/search/SearchPage'
 import { TmdbMovieDetailsPage } from './features/search/TmdbMovieDetailsPage'
 import { TmdbAttribution } from './shared/TmdbAttribution'
@@ -6,10 +7,6 @@ import { TmdbAttribution } from './shared/TmdbAttribution'
 // Placeholder pages; replaced by feature pages in later tasks.
 function MainPage() {
   return <h1>Main page</h1>
-}
-
-function LibraryPage() {
-  return <h1>Library</h1>
 }
 
 function LibraryMovieDetailsPage() {
