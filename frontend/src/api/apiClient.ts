@@ -32,8 +32,12 @@ export function apiPatch<T>(path: string, body: unknown, signal?: AbortSignal): 
   return request<T>('PATCH', path, body, signal)
 }
 
+export function apiDelete(path: string, signal?: AbortSignal): Promise<void> {
+  return request<void>('DELETE', path, undefined, signal)
+}
+
 async function request<T>(
-  method: 'GET' | 'POST' | 'PATCH',
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   path: string,
   body: unknown,
   signal?: AbortSignal,
@@ -62,6 +66,10 @@ async function request<T>(
       problem.title ?? response.statusText,
       problem.detail ?? 'The request failed.',
     )
+  }
+
+  if (response.status === 204) {
+    return undefined as T
   }
 
   return (await response.json()) as T

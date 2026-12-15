@@ -1,12 +1,21 @@
-import { apiGet, apiPatch, apiPost } from './apiClient'
+import { apiDelete, apiGet, apiPatch, apiPost } from './apiClient'
 
 export interface LibraryMovie {
   id: string
   source: string
   tmdbId: number | null
   title: string
+  originalTitle: string | null
+  releaseYear: number | null
+  posterPath: string | null
+  overview: string | null
+  genres: string[] | null
+  runtimeMinutes: number | null
+  tmdbRating: number | null
   status: string
   personalRating: number | null
+  personalNote: string | null
+  dateAdded: string
 }
 
 export interface ManualMovieInput {
@@ -14,10 +23,18 @@ export interface ManualMovieInput {
   releaseYear: number
 }
 
-// Omitted fields are unchanged; an explicit null clears personalRating.
+// Omitted fields are unchanged; an explicit null clears a field that can be empty.
+// Title, originalTitle, releaseYear, overview, genres, and runtimeMinutes are accepted for manual movies only.
 export interface UpdateLibraryMovieInput {
   status?: string
   personalRating?: number | null
+  personalNote?: string | null
+  title?: string
+  originalTitle?: string | null
+  releaseYear?: number
+  overview?: string | null
+  genres?: string[] | null
+  runtimeMinutes?: number | null
 }
 
 export interface LibraryListParams {
@@ -58,4 +75,12 @@ export function addTmdbMovie(tmdbId: number): Promise<LibraryMovie> {
 
 export function updateLibraryMovie(id: string, input: UpdateLibraryMovieInput): Promise<LibraryMovie> {
   return apiPatch<LibraryMovie>(`/api/library/${id}`, input)
+}
+
+export function getLibraryMovie(id: string): Promise<LibraryMovie> {
+  return apiGet<LibraryMovie>(`/api/library/${id}`)
+}
+
+export function deleteLibraryMovie(id: string): Promise<void> {
+  return apiDelete(`/api/library/${id}`)
 }
