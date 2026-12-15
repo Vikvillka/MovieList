@@ -228,11 +228,11 @@
 
 **Purpose**: Cross-story verification and quality
 
-- [ ] T086 [P] Add performance test in `backend/tests/MovieList.UnitTests/Library/LibraryPerformanceTests.cs`: search, filter, and sort on 500 in-memory movies complete within 1 second (SC-005; real PostgreSQL timing is not covered)
-- [ ] T087 [P] Add `frontend/tests/security/noSecrets.test.ts` checking that the frontend source and build output contain no TMDB token or Authorization header (FR-041)
-- [ ] T088 [P] Verify `backend/src/MovieList.Api/Modules/Tmdb/TmdbClient.cs` does not filter adult results (FR-042) and add a unit test in `backend/tests/MovieList.UnitTests/Tmdb/TmdbClientRequestTests.cs` asserting the request has no adult filter
-- [ ] T089 [P] Review all user-visible strings in `frontend/src` and `backend/src/MovieList.Api` for English-only text (FR-043)
-- [ ] T090 Run the automated validation from `specs/001-movie-library-mvp/quickstart.md` (backend and frontend; no Docker required) and fix any failures without skipping tests
+- [X] T086 [P] Add performance test in `backend/tests/MovieList.UnitTests/Library/LibraryPerformanceTests.cs`: search, filter, and sort on 500 in-memory movies complete within 1 second (SC-005; real PostgreSQL timing is not covered)
+- [X] T087 [P] Add `frontend/tests/security/noSecrets.test.ts` checking that the frontend source and build output contain no TMDB token or Authorization header (FR-041)
+- [X] T088 [P] Verify `backend/src/MovieList.Api/Modules/Tmdb/TmdbClient.cs` does not filter adult results (FR-042) and add a unit test in `backend/tests/MovieList.UnitTests/Tmdb/TmdbClientRequestTests.cs` asserting the request has no adult filter
+- [X] T089 [P] Review all user-visible strings in `frontend/src` and `backend/src/MovieList.Api` for English-only text (FR-043)
+- [X] T090 Run the automated validation from `specs/001-movie-library-mvp/quickstart.md` (backend and frontend; no Docker required) and fix any failures without skipping tests
 - [ ] T091 Run manual scenarios 1 to 5 from `specs/001-movie-library-mvp/quickstart.md` and confirm the attribution notice on pages showing TMDB data
 
 ---
