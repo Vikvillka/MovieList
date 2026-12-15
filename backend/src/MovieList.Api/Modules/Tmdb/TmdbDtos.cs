@@ -8,7 +8,8 @@ public sealed record TmdbSearchResultDto(
     short? ReleaseYear,
     string? PosterPath,
     string? Overview,
-    decimal? TmdbRating);
+    decimal? TmdbRating,
+    bool InLibrary = false);
 
 /// <summary>Movie details returned by the API (contract `TmdbMovie`).</summary>
 public sealed record TmdbMovieDto(

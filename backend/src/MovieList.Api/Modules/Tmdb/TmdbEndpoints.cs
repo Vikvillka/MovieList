@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.EntityFrameworkCore;
+using MovieList.Api.Infrastructure;
 
 namespace MovieList.Api.Modules.Tmdb;
 
@@ -19,6 +21,7 @@ public static class TmdbEndpoints
         string? query,
         int? page,
         ITmdbClient tmdb,
+        AppDbContext db,
         CancellationToken cancellationToken)
     {
         var trimmedQuery = query?.Trim() ?? string.Empty;
@@ -36,7 +39,14 @@ public static class TmdbEndpoints
         try
         {
             var result = await tmdb.SearchAsync(trimmedQuery, pageNumber, cancellationToken);
-            var results = result.Results.Select(TmdbMovieMapper.ToSearchResult).ToList();
+            var ids = result.Results.Select(m => m.Id).ToList();
+            var inLibraryIds = (await db.LibraryMovies
+                .Where(m => m.TmdbId != null && ids.Contains(m.TmdbId.Value))
+                .Select(m => m.TmdbId!.Value)
+                .ToListAsync(cancellationToken)).ToHashSet();
+            var results = result.Results
+                .Select(m => TmdbMovieMapper.ToSearchResult(m, inLibraryIds.Contains(m.Id)))
+                .ToList();
             return TypedResults.Ok(new TmdbSearchPageDto(result.Page, result.TotalPages, results));
         }
         catch (TmdbUnavailableException)

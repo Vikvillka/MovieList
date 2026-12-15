@@ -7,14 +7,15 @@ public static class TmdbMovieMapper
 {
     private const string ReleaseDateFormat = "yyyy-MM-dd";
 
-    public static TmdbSearchResultDto ToSearchResult(TmdbMovie movie) => new(
+    public static TmdbSearchResultDto ToSearchResult(TmdbMovie movie, bool inLibrary = false) => new(
         movie.Id,
         movie.Title,
         NullIfBlank(movie.OriginalTitle),
         ParseReleaseYear(movie.ReleaseDate),
         NullIfBlank(movie.PosterPath),
         NullIfBlank(movie.Overview),
-        ToRating(movie.VoteAverage));
+        ToRating(movie.VoteAverage),
+        inLibrary);
 
     public static TmdbMovieDto ToDetails(TmdbMovie movie) => new(
         movie.Id,
