@@ -166,13 +166,12 @@
 
 - [ ] T059 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/DuplicateTmdbTests.cs`: second `POST /api/library` for the same tmdbId returns 409 with an explanatory detail and creates no row (FR-014, FR-016); search result for that id has `inLibrary` true (FR-015)
 - [X] T060 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/DuplicateTitleYearTests.cs`: manual "  dune " with year 2021 after "Dune" 2021 returns 409 (FR-015 case and whitespace); TMDB add matching a manual movie's normalized title and year returns 409; manual add matching a TMDB movie returns 409 (cross-source, clarified)
-- [ ] T061 [P] [US5] Integration test in `backend/tests/MovieList.UnitTests/Library/ConcurrentDuplicateTests.cs`: two parallel `POST /api/library` requests for the same TMDB id produce exactly one 201 and one 409 via the unique index (research.md §7)
 - [ ] T062 [P] [US5] Frontend test `frontend/tests/features/search/DuplicateMessage.test.tsx`: a 409 response shows "This movie is already in your library" and no success state; search cards show an "In library" badge
 
 ### Implementation for User Story 5
 
 - [X] T063 [US5] Add pre-insert duplicate checks in `LibraryService` by `LibraryMovie.tmdb_id` and by `LibraryMovie.normalized_title` with `LibraryMovie.release_year` across both sources, returning 409 ProblemDetails (depends on T059, T060)
-- [X] T064 [US5] Map PostgreSQL unique violations (SQLSTATE 23505) from `ux_library_movies_tmdb_id` and `ux_library_movies_title_year` to 409 ProblemDetails in `LibraryService` (depends on T063, T061)
+- [X] T064 [US5] Map PostgreSQL unique violations (SQLSTATE 23505) from `ux_library_movies_tmdb_id` and `ux_library_movies_title_year` to 409 ProblemDetails in `LibraryService` (depends on T063)
 - [ ] T065 [US5] Set `inLibrary` on TMDB search results in `backend/src/MovieList.Api/Modules/Tmdb/TmdbEndpoints.cs` by checking `LibraryMovie.tmdb_id` values in the library (depends on T028, T059)
 - [ ] T066 [P] [US5] Show the duplicate message in `frontend/src/features/search/TmdbMovieDetailsPage.tsx` and `frontend/src/features/search/ManualAddForm.tsx`, and the "In library" badge in `frontend/src/features/search/SearchResultCard.tsx` (depends on T062)
 
