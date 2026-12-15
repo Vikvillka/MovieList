@@ -185,15 +185,15 @@
 
 ### Tests for User Story 6 (write first, must fail)
 
-- [ ] T067 [P] [US6] Integration test for `GET /api/library/stats` in `backend/tests/MovieList.UnitTests/Library/LibraryStatisticsTests.cs`: totals per status; average uses only rated watched movies, rounded to one decimal (FR-033, FR-034); average null when none; zeros for an empty library
-- [ ] T068 [P] [US6] Frontend test `frontend/tests/features/stats/StatsPanel.test.tsx`: counts displayed; "Not available" when average is null; empty-state message encouraging the first add when total is 0 (FR-035)
+- [X] T067 [P] [US6] Integration test for `GET /api/library/stats` in `backend/tests/MovieList.UnitTests/Library/LibraryStatisticsTests.cs`: totals per status; average uses only rated watched movies, rounded to one decimal (FR-033, FR-034); average null when none; zeros for an empty library
+- [X] T068 [P] [US6] Frontend test `frontend/tests/features/stats/StatsPanel.test.tsx`: counts displayed; "Not available" when average is null; empty-state message encouraging the first add when total is 0 (FR-035)
 
 ### Implementation for User Story 6
 
-- [ ] T069 [US6] Implement `LibraryStatisticsQuery` in `backend/src/MovieList.Api/Modules/Library/LibraryStatisticsQuery.cs` computing totals and average from `LibraryMovie.status` and `LibraryMovie.personal_rating` (depends on T067)
-- [ ] T070 [US6] Implement `GET /api/library/stats` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` (depends on T069)
-- [ ] T071 [P] [US6] Implement `getLibraryStatistics` in `frontend/src/api/libraryApi.ts` and `frontend/src/features/stats/StatsPanel.tsx`
-- [ ] T072 [US6] Implement the main page `frontend/src/features/stats/MainPage.tsx` with the empty-state message, rendered on route `/` (depends on T071, T018)
+- [X] T069 [US6] Implement `LibraryStatisticsQuery` in `backend/src/MovieList.Api/Modules/Library/LibraryStatisticsQuery.cs` computing totals and average from `LibraryMovie.status` and `LibraryMovie.personal_rating` (depends on T067)
+- [X] T070 [US6] Implement `GET /api/library/stats` in `backend/src/MovieList.Api/Modules/Library/LibraryEndpoints.cs` (depends on T069)
+- [X] T071 [P] [US6] Implement `getLibraryStatistics` in `frontend/src/api/libraryApi.ts` and `frontend/src/features/stats/StatsPanel.tsx`
+- [X] T072 [US6] Implement the main page `frontend/src/features/stats/MainPage.tsx` with the empty-state message, rendered on route `/` (depends on T071, T018)
 
 ---
 
