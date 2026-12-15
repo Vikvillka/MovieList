@@ -4,8 +4,17 @@ namespace MovieList.Api.Modules.Library;
 
 public sealed record AddTmdbMovieRequest(int TmdbId);
 
-/// <summary>Partial update. A default (undefined) <see cref="PersonalRating"/> means the field was omitted.</summary>
-public sealed record UpdateLibraryMovieRequest(string? Status, JsonElement PersonalRating);
+/// <summary>Partial update. A default (undefined) JsonElement means the field was omitted; JSON null clears it.</summary>
+public sealed record UpdateLibraryMovieRequest(
+    string? Status,
+    JsonElement PersonalRating,
+    JsonElement PersonalNote = default,
+    JsonElement Title = default,
+    JsonElement OriginalTitle = default,
+    JsonElement ReleaseYear = default,
+    JsonElement Overview = default,
+    JsonElement Genres = default,
+    JsonElement RuntimeMinutes = default);
 
 /// <summary>Library movie returned by the API (contract `LibraryMovie`).</summary>
 public sealed record LibraryMovieDto(

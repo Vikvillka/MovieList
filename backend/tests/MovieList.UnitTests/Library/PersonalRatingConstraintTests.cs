@@ -16,7 +16,7 @@ public class PersonalRatingConstraintTests
         var service = new LibraryService(db, new FakeTmdbClient(), TimeProvider.System);
 
         await Assert.ThrowsAsync<LibraryValidationException>(
-            () => service.UpdateAsync(movie.Id, null, Json("5"), CancellationToken.None));
+            () => service.UpdateAsync(movie.Id, new UpdateLibraryMovieRequest(null, Json("5")), CancellationToken.None));
 
         var stored = await db.LibraryMovies.SingleAsync();
         Assert.Null(stored.PersonalRating);
@@ -30,7 +30,7 @@ public class PersonalRatingConstraintTests
         var service = new LibraryService(db, new FakeTmdbClient(), TimeProvider.System);
 
         await Assert.ThrowsAsync<LibraryValidationException>(
-            () => service.UpdateAsync(movie.Id, null, Json("0"), CancellationToken.None));
+            () => service.UpdateAsync(movie.Id, new UpdateLibraryMovieRequest(null, Json("0")), CancellationToken.None));
 
         var stored = await db.LibraryMovies.SingleAsync();
         Assert.Equal((short?)3, stored.PersonalRating);
@@ -44,7 +44,7 @@ public class PersonalRatingConstraintTests
         var service = new LibraryService(db, new FakeTmdbClient(), TimeProvider.System);
 
         await Assert.ThrowsAsync<LibraryValidationException>(
-            () => service.UpdateAsync(movie.Id, null, Json("11"), CancellationToken.None));
+            () => service.UpdateAsync(movie.Id, new UpdateLibraryMovieRequest(null, Json("11")), CancellationToken.None));
 
         var stored = await db.LibraryMovies.SingleAsync();
         Assert.Equal((short?)3, stored.PersonalRating);
@@ -56,7 +56,7 @@ public class PersonalRatingConstraintTests
         using var db = InMemoryAppDbContextFactory.Create();
         var service = new LibraryService(db, new FakeTmdbClient(), TimeProvider.System);
 
-        var updated = await service.UpdateAsync(Guid.NewGuid(), null, Json("5"), CancellationToken.None);
+        var updated = await service.UpdateAsync(Guid.NewGuid(), new UpdateLibraryMovieRequest(null, Json("5")), CancellationToken.None);
 
         Assert.Null(updated);
     }

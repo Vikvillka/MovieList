@@ -13,6 +13,8 @@ public static class LibraryEndpoints
         group.MapPost("", AddTmdbMovieAsync);
         group.MapPost("/manual", AddManualMovieAsync);
         group.MapPatch("/{id:guid}", UpdateLibraryMovieAsync);
+        group.MapGet("/{id:guid}", GetLibraryMovieAsync);
+        group.MapDelete("/{id:guid}", RemoveLibraryMovieAsync);
         return app;
     }
 
@@ -99,7 +101,7 @@ public static class LibraryEndpoints
     {
         try
         {
-            var movie = await library.UpdateAsync(id, request.Status, request.PersonalRating, cancellationToken);
+            var movie = await library.UpdateAsync(id, request, cancellationToken);
             if (movie is null)
             {
                 return TypedResults.Problem(title: "Movie not found", detail: $"No library movie with id {id}.", statusCode: 404);
@@ -107,9 +109,34 @@ public static class LibraryEndpoints
 
             return TypedResults.Ok(LibraryMovieDto.From(movie));
         }
+        catch (LibraryConflictException exception)
+        {
+            return TypedResults.Problem(title: "Movie already in library", detail: exception.Message, statusCode: 409);
+        }
         catch (LibraryValidationException exception)
         {
             return TypedResults.Problem(title: "Invalid library update", detail: exception.Message, statusCode: 400);
         }
+    }
+
+    public static async Task<Results<Ok<LibraryMovieDto>, ProblemHttpResult>> GetLibraryMovieAsync(
+        Guid id,
+        LibraryService library,
+        CancellationToken cancellationToken)
+    {
+        var movie = await library.GetAsync(id, cancellationToken);
+        return movie is null
+            ? TypedResults.Problem(title: "Movie not found", detail: $"No library movie with id {id}.", statusCode: 404)
+            : TypedResults.Ok(LibraryMovieDto.From(movie));
+    }
+
+    public static async Task<Results<NoContent, ProblemHttpResult>> RemoveLibraryMovieAsync(
+        Guid id,
+        LibraryService library,
+        CancellationToken cancellationToken)
+    {
+        return await library.RemoveAsync(id, cancellationToken)
+            ? TypedResults.NoContent()
+            : TypedResults.Problem(title: "Movie not found", detail: $"No library movie with id {id}.", statusCode: 404);
     }
 }
