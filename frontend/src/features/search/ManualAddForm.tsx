@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { ApiError } from '../../api/apiClient'
 import { addManualMovie } from '../../api/libraryApi'
+import { describeAddError } from '../../shared/addErrorMessage'
 
 const MIN_RELEASE_YEAR = 1880
 const MAX_RELEASE_YEAR = 2100
@@ -35,7 +35,7 @@ export function ManualAddForm() {
       await addManualMovie({ title: trimmedTitle, releaseYear: year })
       setSaved(true)
     } catch (err) {
-      setServerError(err instanceof ApiError ? err.detail : 'Could not save the movie. Try again.')
+      setServerError(describeAddError(err, 'Could not save the movie. Try again.'))
     } finally {
       setSaving(false)
     }

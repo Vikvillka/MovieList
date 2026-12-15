@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { ApiError } from '../../api/apiClient'
 import { addTmdbMovie } from '../../api/libraryApi'
 import { getMovie, type TmdbMovie } from '../../api/tmdbApi'
+import { describeAddError } from '../../shared/addErrorMessage'
 import { posterUrl } from '../../shared/posterUrl'
 
 function describeError(err: unknown): string {
@@ -38,7 +39,7 @@ export function TmdbMovieDetailsPage() {
       await addTmdbMovie(id)
       setAddMessage('Added to your library.')
     } catch (err) {
-      setAddMessage(describeError(err))
+      setAddMessage(describeAddError(err, 'Something went wrong. Try again.'))
     } finally {
       setAdding(false)
     }
