@@ -26,6 +26,17 @@ export interface LibraryListParams {
   sort: string
 }
 
+export interface LibraryStatistics {
+  total: number
+  wantToWatch: number
+  watched: number
+  averagePersonalRating: number | null
+}
+
+export function getLibraryStatistics(): Promise<LibraryStatistics> {
+  return apiGet<LibraryStatistics>('/api/library/stats')
+}
+
 // Reads the local library only; the backend never calls TMDB for this request.
 // An empty q is omitted from the query string.
 export function listLibraryMovies(params: LibraryListParams): Promise<LibraryMovie[]> {
