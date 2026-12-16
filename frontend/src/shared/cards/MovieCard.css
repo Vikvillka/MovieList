@@ -25,12 +25,6 @@
   }
 }
 
-@media (min-width: 1440px) {
-  .poster-grid {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-  }
-}
-
 .movie-card {
   height: 100%;
   display: flex;
