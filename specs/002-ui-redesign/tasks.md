@@ -18,7 +18,7 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Replace the Vite template styles in `frontend/src/index.css` with design tokens (dark background, violet accent, radii, spacing, typography) and base resets; delete `frontend/src/App.css` and its import (FR-001)
+- [X] T001 Replace the Vite template styles in `frontend/src/index.css` with design tokens (dark background, violet accent, radii, spacing, typography) and base resets; delete `frontend/src/App.css` and its import (FR-001)
 
 ---
 
@@ -30,13 +30,13 @@
 
 ### Tests (write first, must fail)
 
-- [ ] T002 [P] [US5] Test `frontend/tests/shared/cards/MovieCard.test.tsx`: poster, title, year; placeholder when `posterPath` is null and after an image load error; year, TMDB rating, and personal rating omitted when null; personal rating shown as `n/10` separately from the TMDB rating; status badge shown only when `status` is set; card is a link to `href`; `footer` slot rendered outside the link (FR-019, FR-020, FR-021)
-- [ ] T003 [P] [US5] Test `frontend/tests/shared/cards/PosterGrid.test.tsx` and `StatusBadge.test.tsx`: grid renders children in a list; badge shows "Want to Watch" and "Watched" and never "Watching" (FR-026)
+- [X] T002 [P] [US5] Test `frontend/tests/shared/cards/MovieCard.test.tsx`: poster, title, year; placeholder when `posterPath` is null and after an image load error; year, TMDB rating, and personal rating omitted when null; personal rating shown as `n/10` separately from the TMDB rating; status badge shown only when `status` is set; card is a link to `href`; `footer` slot rendered outside the link (FR-019, FR-020, FR-021)
+- [X] T003 [P] [US5] Test `frontend/tests/shared/cards/PosterGrid.test.tsx` and `StatusBadge.test.tsx`: grid renders children in a list; badge shows "Want to Watch" and "Watched" and never "Watching" (FR-026)
 
 ### Implementation
 
-- [ ] T004 [P] [US5] Create inline SVG icons (home, search, library, star, film) in `frontend/src/shared/icons.tsx`
-- [ ] T005 [US5] Implement `StatusBadge.tsx`, `PosterGrid.tsx`, `MovieCard.tsx`, and `MovieCard.css` in `frontend/src/shared/cards/` per [contracts/ui-components.md](contracts/ui-components.md): `aspect-ratio: 2 / 3`, lazy-loaded posters, responsive grid with two columns on mobile (depends on T002, T003, T004)
+- [X] T004 [P] [US5] Create inline SVG icons (home, search, library, star, film) in `frontend/src/shared/icons.tsx`
+- [X] T005 [US5] Implement `StatusBadge.tsx`, `PosterGrid.tsx`, `MovieCard.tsx`, and `MovieCard.css` in `frontend/src/shared/cards/` per [contracts/ui-components.md](contracts/ui-components.md): `aspect-ratio: 2 / 3`, lazy-loaded posters, responsive grid with two columns on mobile (depends on T002, T003, T004)
 
 **Checkpoint**: Shared card ready.
 

@@ -34,6 +34,23 @@ describe('App routes', () => {
   })
 })
 
+describe('App shell', () => {
+  it('shows the navigation on every page', () => {
+    renderAt('/library')
+
+    expect(screen.getByRole('link', { name: 'Home' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Search' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('shows a not-found message with a link to Home for unknown routes', () => {
+    renderAt('/nope')
+
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/')
+  })
+})
+
 describe('TMDB attribution', () => {
   it.each(routes)('is rendered on %s', (path) => {
     renderAt(path)
