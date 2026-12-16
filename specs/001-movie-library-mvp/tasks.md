@@ -233,7 +233,7 @@
 - [X] T088 [P] Verify `backend/src/MovieList.Api/Modules/Tmdb/TmdbClient.cs` does not filter adult results (FR-042) and add a unit test in `backend/tests/MovieList.UnitTests/Tmdb/TmdbClientRequestTests.cs` asserting the request has no adult filter
 - [X] T089 [P] Review all user-visible strings in `frontend/src` and `backend/src/MovieList.Api` for English-only text (FR-043)
 - [X] T090 Run the automated validation from `specs/001-movie-library-mvp/quickstart.md` (backend and frontend; no Docker required) and fix any failures without skipping tests
-- [ ] T091 Run manual scenarios 1 to 5 from `specs/001-movie-library-mvp/quickstart.md` and confirm the attribution notice on pages showing TMDB data
+- [X] T091 Run manual scenarios 1 to 5 from `specs/001-movie-library-mvp/quickstart.md` and confirm the attribution notice on pages showing TMDB data
 
 ---
 
@@ -318,4 +318,4 @@ T032 posterUrl helper
 
 ## Format Validation
 
-All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Setup, Foundational, and Polish tasks have no story label. Total: 91 tasks; T047 is unblocked and kept.
+All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Setup, Foundational, and Polish tasks have no story label. Total: 90 tasks (T061 removed); T047 is unblocked and kept.
