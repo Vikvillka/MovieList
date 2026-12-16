@@ -15,6 +15,22 @@ internal sealed class FakeTmdbClient : ITmdbClient
 
     public TmdbMovie? Movie { get; set; }
 
+    public TmdbSearchPage CollectionPage { get; set; } = new(1, 1, []);
+
+    public TmdbCollection? LastCollection { get; private set; }
+
+    public Task<TmdbSearchPage> GetCollectionAsync(TmdbCollection collection, CancellationToken cancellationToken)
+    {
+        CallCount++;
+        LastCollection = collection;
+        if (IsUnavailable)
+        {
+            throw new TmdbUnavailableException("TMDB is unavailable.");
+        }
+
+        return Task.FromResult(CollectionPage);
+    }
+
     public Task<TmdbSearchPage> SearchAsync(string query, int page, CancellationToken cancellationToken)
     {
         CallCount++;

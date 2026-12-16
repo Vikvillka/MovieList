@@ -24,3 +24,5 @@ public sealed record TmdbMovieDto(
     int? RuntimeMinutes);
 
 public sealed record TmdbSearchPageDto(int Page, int TotalPages, IReadOnlyList<TmdbSearchResultDto> Results);
+
+public sealed record TmdbCollectionDto(string Key, IReadOnlyList<TmdbSearchResultDto> Results);

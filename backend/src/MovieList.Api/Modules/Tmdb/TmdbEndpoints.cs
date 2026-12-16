@@ -14,7 +14,41 @@ public static class TmdbEndpoints
         var group = app.MapGroup("/api/tmdb").WithTags("TMDB");
         group.MapGet("/search", SearchAsync);
         group.MapGet("/movies/{tmdbId:int}", GetDetailsAsync);
+        group.MapGet("/collections/{key}", GetCollectionAsync);
         return app;
+    }
+
+    private const int CollectionSize = 20;
+
+    public static async Task<Results<Ok<TmdbCollectionDto>, ProblemHttpResult>> GetCollectionAsync(
+        string key,
+        ITmdbClient tmdb,
+        AppDbContext db,
+        CancellationToken cancellationToken)
+    {
+        if (!TmdbCollections.TryGet(key, out var collection))
+        {
+            return Problem(404, "Collection not found", $"No collection with key '{key}'.");
+        }
+
+        try
+        {
+            var page = await tmdb.GetCollectionAsync(collection, cancellationToken);
+            var movies = page.Results.Take(CollectionSize).ToList();
+            var ids = movies.Select(m => m.Id).ToList();
+            var inLibraryIds = (await db.LibraryMovies
+                .Where(m => m.TmdbId != null && ids.Contains(m.TmdbId.Value))
+                .Select(m => m.TmdbId!.Value)
+                .ToListAsync(cancellationToken)).ToHashSet();
+            var results = movies
+                .Select(m => TmdbMovieMapper.ToSearchResult(m, inLibraryIds.Contains(m.Id)))
+                .ToList();
+            return TypedResults.Ok(new TmdbCollectionDto(collection.Key, results));
+        }
+        catch (TmdbUnavailableException)
+        {
+            return Problem(503, "TMDB unavailable", "TMDB cannot be reached right now. Try again later.");
+        }
     }
 
     public static async Task<Results<Ok<TmdbSearchPageDto>, ProblemHttpResult>> SearchAsync(

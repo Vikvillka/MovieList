@@ -21,6 +21,15 @@ public sealed class TmdbClient(
         return new TmdbSearchPage(body.Page, body.TotalPages, results);
     }
 
+    public async Task<TmdbSearchPage> GetCollectionAsync(TmdbCollection collection, CancellationToken cancellationToken)
+    {
+        var body = await GetJsonAsync<TmdbSearchResponse>(collection.Path, cancellationToken)
+            ?? throw new TmdbUnavailableException("TMDB returned an empty collection response.");
+
+        var results = (body.Results ?? new List<TmdbMovieResponse>()).Select(ToMovie).ToList();
+        return new TmdbSearchPage(body.Page, body.TotalPages, results);
+    }
+
     public async Task<TmdbMovie?> GetMovieAsync(int tmdbId, CancellationToken cancellationToken)
     {
         var body = await GetJsonAsync<TmdbMovieResponse>($"movie/{tmdbId}", cancellationToken);
