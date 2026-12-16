@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { addManualMovie } from '../../../src/api/libraryApi'
 import { ApiError } from '../../../src/api/apiClient'
-import { searchMovies } from '../../../src/api/tmdbApi'
+import { getCollection, searchMovies } from '../../../src/api/tmdbApi'
 import { ManualAddForm } from '../../../src/features/search/ManualAddForm'
 import { SearchPage } from '../../../src/features/search/SearchPage'
 
@@ -15,6 +15,7 @@ vi.mock('../../../src/api/libraryApi', () => ({
 vi.mock('../../../src/api/tmdbApi', () => ({
   searchMovies: vi.fn(),
   getMovie: vi.fn(),
+  getCollection: vi.fn(),
 }))
 
 // Automatic cleanup needs vitest globals, which are disabled in vite.config.ts.
@@ -95,6 +96,10 @@ describe('ManualAddForm', () => {
 })
 
 describe('SearchPage manual add path', () => {
+  beforeEach(() => {
+    vi.mocked(getCollection).mockResolvedValue([])
+  })
+
   it('offers the manual form when the search returns no results', async () => {
     vi.mocked(searchMovies).mockResolvedValue({ page: 1, totalPages: 0, results: [] })
     const user = userEvent.setup()

@@ -1,13 +1,17 @@
 import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { searchMovies } from '../../../src/api/tmdbApi'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { getCollection, searchMovies } from '../../../src/api/tmdbApi'
 import { SearchPage } from '../../../src/features/search/SearchPage'
 
-vi.mock('../../../src/api/tmdbApi', () => ({ searchMovies: vi.fn() }))
+vi.mock('../../../src/api/tmdbApi', () => ({ searchMovies: vi.fn(), getCollection: vi.fn() }))
 
 const mockedSearch = vi.mocked(searchMovies)
+
+beforeEach(() => {
+  vi.mocked(getCollection).mockResolvedValue([])
+})
 
 // Automatic cleanup needs vitest globals, which are disabled in vite.config.ts.
 afterEach(() => {

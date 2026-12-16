@@ -4,12 +4,13 @@ import './Search.css'
 
 interface SearchFormProps {
   onSearch: (query: string) => void
+  onClear?: () => void
   disabled?: boolean
 }
 
 const MAX_QUERY_LENGTH = 200
 
-export function SearchForm({ onSearch, disabled = false }: SearchFormProps) {
+export function SearchForm({ onSearch, onClear, disabled = false }: SearchFormProps) {
   const [value, setValue] = useState('')
   const [validationError, setValidationError] = useState<string | null>(null)
 
@@ -40,7 +41,12 @@ export function SearchForm({ onSearch, disabled = false }: SearchFormProps) {
           placeholder="Search for a movie..."
           value={value}
           maxLength={MAX_QUERY_LENGTH}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => {
+            setValue(event.target.value)
+            if (event.target.value === '') {
+              onClear?.()
+            }
+          }}
         />
         <button type="submit" disabled={disabled}>
           Search

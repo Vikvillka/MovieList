@@ -5,6 +5,7 @@ import { PosterGrid } from '../../shared/cards/PosterGrid'
 import { ManualAddForm } from './ManualAddForm'
 import { SearchForm } from './SearchForm'
 import { SearchResultCard } from './SearchResultCard'
+import { CollectionRows } from './CollectionRows'
 import './Search.css'
 
 export function SearchPage() {
@@ -39,6 +40,16 @@ export function SearchPage() {
     void load(nextQuery, 1)
   }
 
+  function handleClear() {
+    setQuery(null)
+    setResults([])
+    setPage(0)
+    setTotalPages(0)
+    setError(null)
+    setTmdbUnavailable(false)
+    setShowManualForm(false)
+  }
+
   function handleLoadMore() {
     if (query !== null) {
       void load(query, page + 1)
@@ -51,7 +62,8 @@ export function SearchPage() {
   return (
     <section className="page">
       <h1>Search</h1>
-      <SearchForm onSearch={handleSearch} disabled={loading} />
+      <SearchForm onSearch={handleSearch} onClear={handleClear} disabled={loading} />
+      {query === null && <CollectionRows />}
       {loading && <p className="state-message">Searching...</p>}
       {error && <p role="alert">{error}</p>}
       {showEmpty && <p className="state-message">No movies found for &ldquo;{query}&rdquo;.</p>}

@@ -29,3 +29,10 @@ export function searchMovies(query: string, page: number): Promise<TmdbSearchPag
 export function getMovie(tmdbId: number): Promise<TmdbMovie> {
   return apiGet<TmdbMovie>(`/api/tmdb/movies/${tmdbId}`)
 }
+
+export async function getCollection(key: string): Promise<TmdbSearchResult[]> {
+  const collection = await apiGet<{ key: string; results: TmdbSearchResult[] }>(
+    `/api/tmdb/collections/${encodeURIComponent(key)}`,
+  )
+  return collection.results
+}
