@@ -132,11 +132,11 @@
 
 **Purpose**: Details pages, English-only text, and cross-cutting verification.
 
-- [ ] T028 [P] [US6] Re-theme `frontend/src/features/library/LibraryMovieDetailsPage.tsx` and `frontend/src/features/search/TmdbMovieDetailsPage.tsx` (and their child controls) with the shared tokens without changing behavior; adjust their existing tests only where markup changed (FR-027)
-- [ ] T029 [P] [US6] Add breakpoint styles for the shell and grids (about 1024 px and 640 px) in `AppShell.css`, `MovieCard.css`, and page CSS; ensure no horizontal overflow at 360 px (FR-024)
-- [ ] T030 [P] Update `frontend/tests/security/noSecrets.test.ts` only if its scanned paths changed; confirm no TMDB token or Authorization header appears in sources or build output
-- [ ] T031 [P] Review all user-visible strings in `frontend/src` for English-only text and for the absence of the word "Watching" (FR-025, FR-026)
-- [ ] T032 Run `npm run lint`, `npm run build`, `npm test` in `frontend` and `dotnet test backend/MovieList.sln`; fix failures without skipping tests
+- [X] T028 [P] [US6] Re-theme `frontend/src/features/library/LibraryMovieDetailsPage.tsx` and `frontend/src/features/search/TmdbMovieDetailsPage.tsx` (and their child controls) with the shared tokens without changing behavior; adjust their existing tests only where markup changed (FR-027)
+- [X] T029 [P] [US6] Add breakpoint styles for the shell and grids (about 1024 px and 640 px) in `AppShell.css`, `MovieCard.css`, and page CSS; ensure no horizontal overflow at 360 px (FR-024)
+- [X] T030 [P] Update `frontend/tests/security/noSecrets.test.ts` only if its scanned paths changed; confirm no TMDB token or Authorization header appears in sources or build output
+- [X] T031 [P] Review all user-visible strings in `frontend/src` for English-only text and for the absence of the word "Watching" (FR-025, FR-026)
+- [X] T032 Run `npm run lint`, `npm run build`, `npm test` in `frontend` and `dotnet test backend/MovieList.sln`; fix failures without skipping tests
 - [ ] T033 Run the manual scenarios from [quickstart.md](quickstart.md) (shell, Home, Search, Library, responsive widths 1280, 768, 360, cards) and confirm the TMDB attribution notice
 
 ---

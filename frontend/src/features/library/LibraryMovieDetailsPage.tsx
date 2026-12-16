@@ -14,6 +14,7 @@ import { ManualFieldsForm } from './ManualFieldsForm'
 import { PersonalNoteEditor } from './PersonalNoteEditor'
 import { RatingControl } from './RatingControl'
 import { StatusControl } from './StatusControl'
+import '../../shared/Details.css'
 
 function describeError(err: unknown, fallback: string): string {
   return err instanceof ApiError ? err.detail : fallback
@@ -89,7 +90,7 @@ export function LibraryMovieDetailsPage() {
 
   if (loadError) {
     return (
-      <section>
+      <section className="page details">
         <h1>Library movie details</h1>
         <p role="alert">{loadError}</p>
       </section>
@@ -98,7 +99,7 @@ export function LibraryMovieDetailsPage() {
 
   if (movie === null) {
     return (
-      <section>
+      <section className="page details">
         <h1>Library movie details</h1>
         <p>Loading...</p>
       </section>
@@ -108,9 +109,15 @@ export function LibraryMovieDetailsPage() {
   const poster = posterUrl(movie.posterPath)
 
   return (
-    <section>
+    <section className="page details">
       <h1>Library movie details</h1>
-      {poster && <img src={poster} alt={`${movie.title} poster`} width={160} />}
+      <div className="details__layout">
+        {poster ? (
+          <img className="details__poster" src={poster} alt={`${movie.title} poster`} />
+        ) : (
+          <div className="details__placeholder" />
+        )}
+        <div className="details__body">
       <h2>{movie.title}</h2>
 
       {movie.source === 'manual' ? (
@@ -185,6 +192,8 @@ export function LibraryMovieDetailsPage() {
           onCancel={() => setConfirmingRemoval(false)}
         />
       )}
+        </div>
+      </div>
     </section>
   )
 }

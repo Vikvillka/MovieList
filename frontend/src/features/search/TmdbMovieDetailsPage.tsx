@@ -5,6 +5,7 @@ import { addTmdbMovie } from '../../api/libraryApi'
 import { getMovie, type TmdbMovie } from '../../api/tmdbApi'
 import { describeAddError } from '../../shared/addErrorMessage'
 import { posterUrl } from '../../shared/posterUrl'
+import '../../shared/Details.css'
 
 function describeError(err: unknown): string {
   return err instanceof ApiError ? err.detail : 'Something went wrong. Try again.'
@@ -48,16 +49,17 @@ export function TmdbMovieDetailsPage() {
   const poster = movie ? posterUrl(movie.posterPath) : null
 
   return (
-    <section>
+    <section className="page details">
       <h1>Movie details</h1>
       {loadError && <p role="alert">{loadError}</p>}
       {movie && (
-        <article>
+        <article className="details__layout">
           {poster ? (
-            <img src={poster} alt={`${movie.title} poster`} width={200} />
+            <img className="details__poster" src={poster} alt={`${movie.title} poster`} />
           ) : (
-            <div>No poster available</div>
+            <div className="details__placeholder">No poster available</div>
           )}
+          <div className="details__body">
           <h2>{movie.title}</h2>
           {movie.releaseYear !== null && <p>Year: {movie.releaseYear}</p>}
           {movie.tmdbRating !== null && <p>Rating: {movie.tmdbRating}</p>}
@@ -68,6 +70,7 @@ export function TmdbMovieDetailsPage() {
             Add to library
           </button>
           {addMessage && <p role="status">{addMessage}</p>}
+          </div>
         </article>
       )}
     </section>
