@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import App from '../src/App'
 
 const routes: Array<[path: string, heading: string]> = [
-  ['/', 'Main page'],
+  ['/', 'My Movie Collection'],
   ['/search', 'Search'],
   ['/tmdb/603', 'Movie details'],
   ['/library', 'My Library'],

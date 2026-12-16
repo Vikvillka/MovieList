@@ -42,6 +42,19 @@ describe('StatsPanel', () => {
     expect(screen.getByTestId('stat-total')).toHaveTextContent('0')
   })
 
+  it('labels the tiles and never shows a Watching tile', async () => {
+    mockedGetStatistics.mockResolvedValue({ total: 5, wantToWatch: 3, watched: 2, averagePersonalRating: 7.5 })
+
+    render(<StatsPanel />)
+
+    await screen.findByTestId('stat-total')
+    expect(screen.getByText('Total Movies')).toBeInTheDocument()
+    expect(screen.getByText('Want to Watch')).toBeInTheDocument()
+    expect(screen.getByText('Watched')).toBeInTheDocument()
+    expect(screen.getByText('Average Rating')).toBeInTheDocument()
+    expect(screen.queryByText('Watching')).not.toBeInTheDocument()
+  })
+
   it('shows an error message when statistics cannot be loaded', async () => {
     mockedGetStatistics.mockRejectedValue(new Error('network'))
 

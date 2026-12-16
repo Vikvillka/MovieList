@@ -114,15 +114,15 @@
 
 ### Tests (write first, must fail)
 
-- [ ] T022 [P] [US4] Test `frontend/tests/features/stats/HomeHero.test.tsx`: heading "My Movie Collection", welcome text, "Discover Movies" link to `/search`; collage shows at most 8 library posters; gradient fallback when no posters (FR-006, FR-007)
-- [ ] T023 [P] [US4] Update `frontend/tests/features/stats/StatsPanel.test.tsx`: tiles Total Movies, Want to Watch, Watched, Average Rating; "Not available" when null; no Watching tile; empty-library message (FR-008, FR-010)
-- [ ] T024 [P] [US4] Add `frontend/tests/features/stats/MainPage.test.tsx`: hero, tiles, and collection browser render; default sort is newest added; link to the Library page (FR-009)
+- [X] T022 [P] [US4] Test `frontend/tests/features/stats/HomeHero.test.tsx`: heading "My Movie Collection", welcome text, "Discover Movies" link to `/search`; collage shows at most 8 library posters; gradient fallback when no posters (FR-006, FR-007)
+- [X] T023 [P] [US4] Update `frontend/tests/features/stats/StatsPanel.test.tsx`: tiles Total Movies, Want to Watch, Watched, Average Rating; "Not available" when null; no Watching tile; empty-library message (FR-008, FR-010)
+- [X] T024 [P] [US4] Add `frontend/tests/features/stats/MainPage.test.tsx`: hero, tiles, and collection browser render; default sort is newest added; link to the Library page (FR-009)
 
 ### Implementation
 
-- [ ] T025 [US4] Implement `frontend/src/features/stats/HomeHero.tsx` with the blurred poster collage and gradient fallback, using the unfiltered `listLibraryMovies` call (depends on T022)
-- [ ] T026 [US4] Restyle `frontend/src/features/stats/StatsPanel.tsx` as stat tiles with icons (depends on T004, T023)
-- [ ] T027 [US4] Rework `frontend/src/features/stats/MainPage.tsx` to compose `HomeHero`, `StatsPanel`, and `CollectionBrowser` with the Library link (depends on T020, T024, T025, T026)
+- [X] T025 [US4] Implement `frontend/src/features/stats/HomeHero.tsx` with the blurred poster collage and gradient fallback, using the unfiltered `listLibraryMovies` call (depends on T022)
+- [X] T026 [US4] Restyle `frontend/src/features/stats/StatsPanel.tsx` as stat tiles with icons (depends on T004, T023)
+- [X] T027 [US4] Rework `frontend/src/features/stats/MainPage.tsx` to compose `HomeHero`, `StatsPanel`, and `CollectionBrowser` with the Library link (depends on T020, T024, T025, T026)
 
 **Checkpoint**: Home complete.
 
