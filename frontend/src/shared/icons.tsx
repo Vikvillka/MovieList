@@ -46,7 +46,7 @@ export function LibraryIcon() {
 
 export function StarIcon() {
   return (
-    <Icon width="12" height="12" fill="currentColor" stroke="none">
+    <Icon width="16" height="16" fill="currentColor" stroke="none">
       <path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" />
     </Icon>
   )

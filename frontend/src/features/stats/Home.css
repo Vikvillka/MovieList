@@ -77,6 +77,8 @@
 
 .stat-tile svg {
   order: -2;
+  width: 26px;
+  height: 26px;
   color: var(--accent-strong);
 }
 
@@ -89,7 +91,7 @@
 }
 
 .stat-tile dt {
-  font-size: 0.8rem;
+  font-size: 0.95rem;
 }
 
 .home-collection {
