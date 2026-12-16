@@ -137,7 +137,7 @@
 - [X] T030 [P] Update `frontend/tests/security/noSecrets.test.ts` only if its scanned paths changed; confirm no TMDB token or Authorization header appears in sources or build output
 - [X] T031 [P] Review all user-visible strings in `frontend/src` for English-only text and for the absence of the word "Watching" (FR-025, FR-026)
 - [X] T032 Run `npm run lint`, `npm run build`, `npm test` in `frontend` and `dotnet test backend/MovieList.sln`; fix failures without skipping tests
-- [ ] T033 Run the manual scenarios from [quickstart.md](quickstart.md) (shell, Home, Search, Library, responsive widths 1280, 768, 360, cards) and confirm the TMDB attribution notice
+- [X] T033 Run the manual scenarios from [quickstart.md](quickstart.md) (shell, Home, Search, Library, responsive widths 1280, 768, 360, cards) and confirm the TMDB attribution notice
 
 ---
 
@@ -158,7 +158,7 @@
 - [X] T037 [US7] Rework `frontend/src/features/library/StatusControl.tsx` into segmented buttons (depends on T034)
 - [X] T038 [US7] Rework `frontend/src/features/library/RatingControl.tsx` into ten rating buttons with clear-on-reselect (depends on T035)
 - [X] T039 [US7] Rework the layout of `frontend/src/features/library/LibraryMovieDetailsPage.tsx` and `frontend/src/shared/Details.css`: poster left; title, meta line, TMDB rating, status, rating, note right; overview below; small secondary remove action (depends on T036 to T038)
-- [ ] T040 [US7] Re-run `npm test`, `npm run lint`, `npx tsc -b --noEmit`, and the details scenarios of [quickstart.md](quickstart.md) at 1280, 768, and 360 px
+- [X] T040 [US7] Re-run `npm test`, `npm run lint`, `npx tsc -b --noEmit`, and the details scenarios of [quickstart.md](quickstart.md) at 1280, 768, and 360 px
 
 ---
 
