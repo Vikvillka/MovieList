@@ -92,15 +92,15 @@
 
 ### Tests (write first, must fail)
 
-- [ ] T016 [P] [US3] Test `frontend/tests/features/library/useLibraryList.test.tsx`: loads with given status, search, and sort; ignores stale responses; exposes loading, error, and movies
-- [ ] T017 [P] [US3] Update `frontend/tests/features/library/LibraryPage.test.tsx`: heading "My Library", total count, "Add Movie" link to `/search`; chips All Movies, Want to Watch, Watched with the selected chip highlighted and no Watching chip; search and sort pass parameters to the API; cards link to `/library/:id` and show status and separate ratings; empty-library and no-matches states; no TMDB module imported (FR-015 to FR-018)
+- [X] T016 [P] [US3] Test `frontend/tests/features/library/useLibraryList.test.tsx`: loads with given status, search, and sort; ignores stale responses; exposes loading, error, and movies
+- [X] T017 [P] [US3] Update `frontend/tests/features/library/LibraryPage.test.tsx`: heading "My Library", total count, "Add Movie" link to `/search`; chips All Movies, Want to Watch, Watched with the selected chip highlighted and no Watching chip; search and sort pass parameters to the API; cards link to `/library/:id` and show status and separate ratings; empty-library and no-matches states; no TMDB module imported (FR-015 to FR-018)
 
 ### Implementation
 
-- [ ] T018 [US3] Implement `frontend/src/features/library/useLibraryList.ts` moving the load and stale-response logic out of `LibraryPage` (depends on T016)
-- [ ] T019 [US3] Restyle `frontend/src/features/library/LibraryFilters.tsx` as a search input, status chips, and a sort select (depends on T017)
-- [ ] T020 [US3] Implement `frontend/src/features/library/CollectionBrowser.tsx`: filters, `PosterGrid` of `MovieCard`, loading, error, empty, and no-matches states, `defaultSort` and `emptyAction` props (depends on T005, T018, T019)
-- [ ] T021 [US3] Rework `frontend/src/features/library/LibraryPage.tsx` with heading, subtitle, total count, "Add Movie" link, and `CollectionBrowser` (depends on T020)
+- [X] T018 [US3] Implement `frontend/src/features/library/useLibraryList.ts` moving the load and stale-response logic out of `LibraryPage` (depends on T016)
+- [X] T019 [US3] Restyle `frontend/src/features/library/LibraryFilters.tsx` as a search input, status chips, and a sort select (depends on T017)
+- [X] T020 [US3] Implement `frontend/src/features/library/CollectionBrowser.tsx`: filters, `PosterGrid` of `MovieCard`, loading, error, empty, and no-matches states, `defaultSort` and `emptyAction` props (depends on T005, T018, T019)
+- [X] T021 [US3] Rework `frontend/src/features/library/LibraryPage.tsx` with heading, subtitle, total count, "Add Movie" link, and `CollectionBrowser` (depends on T020)
 
 **Checkpoint**: Library page complete; `CollectionBrowser` ready for Home.
 

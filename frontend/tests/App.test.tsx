@@ -7,7 +7,7 @@ const routes: Array<[path: string, heading: string]> = [
   ['/', 'Main page'],
   ['/search', 'Search'],
   ['/tmdb/603', 'Movie details'],
-  ['/library', 'Library'],
+  ['/library', 'My Library'],
   ['/library/42', 'Library movie details'],
 ]
 

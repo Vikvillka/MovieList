@@ -1,4 +1,5 @@
 import { SORT_OPTIONS, STATUS_OPTIONS } from './libraryOptions'
+import './Library.css'
 
 interface LibraryFiltersProps {
   search: string
@@ -18,34 +19,34 @@ export function LibraryFilters({
   onSortChange,
 }: LibraryFiltersProps) {
   return (
-    <div>
+    <div className="library-filters">
       <input
         type="search"
         aria-label="Search library"
-        placeholder="Search your library"
+        placeholder="Search in your collection..."
         value={search}
         onChange={(event) => onSearchChange(event.target.value)}
       />
-      <label>
-        Status{' '}
-        <select value={status} onChange={(event) => onStatusChange(event.target.value)}>
-          {STATUS_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Sort{' '}
-        <select value={sort} onChange={(event) => onSortChange(event.target.value)}>
-          {SORT_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="library-filters__chips">
+        {STATUS_OPTIONS.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            className={option.value === status ? 'chip chip--active' : 'chip'}
+            aria-pressed={option.value === status}
+            onClick={() => onStatusChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+      <select aria-label="Sort" value={sort} onChange={(event) => onSortChange(event.target.value)}>
+        {SORT_OPTIONS.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 export const STATUS_OPTIONS = [
-  { value: 'all', label: 'All' },
+  { value: 'all', label: 'All Movies' },
   { value: 'want_to_watch', label: 'Want to Watch' },
   { value: 'watched', label: 'Watched' },
 ] as const
