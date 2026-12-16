@@ -50,13 +50,13 @@
 
 ### Tests (write first, must fail)
 
-- [ ] T006 [P] [US1] Test `frontend/tests/shared/layout/AppShell.test.tsx`: logo, Home, Search, Library links present; no Settings link and no duplicate items; active item for `/`, `/search`, `/tmdb/1` (Search), `/library`, `/library/abc` (Library); attribution rendered (FR-002, FR-003, FR-025)
-- [ ] T007 [US1] Update `frontend/tests/App.test.tsx` for the shell layout and add a not-found route test with a link to Home (spec Edge Cases)
+- [X] T006 [P] [US1] Test `frontend/tests/shared/layout/AppShell.test.tsx`: logo, Home, Search, Library links present; no Settings link and no duplicate items; active item for `/`, `/search`, `/tmdb/1` (Search), `/library`, `/library/abc` (Library); attribution rendered (FR-002, FR-003, FR-025)
+- [X] T007 [US1] Update `frontend/tests/App.test.tsx` for the shell layout and add a not-found route test with a link to Home (spec Edge Cases)
 
 ### Implementation
 
-- [ ] T008 [US1] Implement `navItems.ts`, `AppShell.tsx`, and `AppShell.css` in `frontend/src/shared/layout/`: sidebar at wide widths, icon-only sidebar at medium widths, bottom bar at narrow widths, `NavLink` active state, outlet, restyled attribution (depends on T004, T006)
-- [ ] T009 [US1] Update `frontend/src/App.tsx` to render routes inside the `AppShell` layout route and add the not-found route; restyle `frontend/src/shared/TmdbAttribution.tsx` (depends on T007, T008)
+- [X] T008 [US1] Implement `navItems.ts`, `AppShell.tsx`, and `AppShell.css` in `frontend/src/shared/layout/`: sidebar at wide widths, icon-only sidebar at medium widths, bottom bar at narrow widths, `NavLink` active state, outlet, restyled attribution (depends on T004, T006)
+- [X] T009 [US1] Update `frontend/src/App.tsx` to render routes inside the `AppShell` layout route and add the not-found route; restyle `frontend/src/shared/TmdbAttribution.tsx` (depends on T007, T008)
 
 **Checkpoint**: All pages share the shell.
 
@@ -70,15 +70,15 @@
 
 ### Tests (write first, must fail)
 
-- [ ] T010 [P] [US2] Update `frontend/tests/features/search/SearchResultCard.test.tsx`: renders through `MovieCard`; short overview shown only when non-blank; "Add to Library" button not inside the link; click calls `addTmdbMovie` and shows "In Library" with success feedback; 409 shows "In Library" with the duplicate message; other failure shows an error and keeps the button; `inLibrary` result shows no button (FR-011, FR-012)
-- [ ] T011 [P] [US2] Add `frontend/tests/features/search/SearchPage.test.tsx`: loading state; empty-results state; error state offers manual add; grid renders results; "Load more" appends the next page; no sort control (FR-013, FR-014)
-- [ ] T012 [P] [US2] Update `frontend/tests/features/search/SearchForm.test.tsx` and `DuplicateMessage.test.tsx` for the new markup while keeping their assertions (whitespace rejected, no API call, duplicate message)
+- [X] T010 [P] [US2] Update `frontend/tests/features/search/SearchResultCard.test.tsx`: renders through `MovieCard`; short overview shown only when non-blank; "Add to Library" button not inside the link; click calls `addTmdbMovie` and shows "In Library" with success feedback; 409 shows "In Library" with the duplicate message; other failure shows an error and keeps the button; `inLibrary` result shows no button (FR-011, FR-012)
+- [X] T011 [P] [US2] Add `frontend/tests/features/search/SearchPage.test.tsx`: loading state; empty-results state; error state offers manual add; grid renders results; "Load more" appends the next page; no sort control (FR-013, FR-014)
+- [X] T012 [P] [US2] Update `frontend/tests/features/search/SearchForm.test.tsx` and `DuplicateMessage.test.tsx` for the new markup while keeping their assertions (whitespace rejected, no API call, duplicate message)
 
 ### Implementation
 
-- [ ] T013 [US2] Rework `frontend/src/features/search/SearchResultCard.tsx` to wrap `MovieCard` with the add action and in-library state (depends on T005, T010)
-- [ ] T014 [US2] Restyle `frontend/src/features/search/SearchForm.tsx` as a prominent search input (depends on T012)
-- [ ] T015 [US2] Rework `frontend/src/features/search/SearchPage.tsx` to use `PosterGrid`, loading, empty, and error states, "Load more", and the manual-add entry (depends on T011, T013, T014)
+- [X] T013 [US2] Rework `frontend/src/features/search/SearchResultCard.tsx` to wrap `MovieCard` with the add action and in-library state (depends on T005, T010)
+- [X] T014 [US2] Restyle `frontend/src/features/search/SearchForm.tsx` as a prominent search input (depends on T012)
+- [X] T015 [US2] Rework `frontend/src/features/search/SearchPage.tsx` to use `PosterGrid`, loading, empty, and error states, "Load more", and the manual-add entry (depends on T011, T013, T014)
 
 **Checkpoint**: Search works as a discovery grid.
 

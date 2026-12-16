@@ -1,0 +1,77 @@
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.search-form__row {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.search-form__row input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.85rem 1rem 0.85rem 2.75rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+
+.search-form__icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text);
+  display: flex;
+}
+
+.search-form__row button {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+}
+
+.search-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.search-card__overview {
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.search-card__footer button {
+  width: 100%;
+}
+
+.search-card__in-library {
+  text-align: center;
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(52, 195, 143, 0.18);
+  color: var(--success);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.search-card__footer [role='alert'] {
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.search-card__footer [role='status'] {
+  font-size: 0.8rem;
+}
+
+.load-more {
+  align-self: center;
+}

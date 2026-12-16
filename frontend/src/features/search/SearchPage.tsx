@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import { ApiError } from '../../api/apiClient'
 import { searchMovies, type TmdbSearchResult } from '../../api/tmdbApi'
+import { PosterGrid } from '../../shared/cards/PosterGrid'
 import { ManualAddForm } from './ManualAddForm'
 import { SearchForm } from './SearchForm'
 import { SearchResultCard } from './SearchResultCard'
+import './Search.css'
 
 export function SearchPage() {
   const [query, setQuery] = useState<string | null>(null)
@@ -47,26 +49,27 @@ export function SearchPage() {
   const offerManualAdd = query !== null && !loading && (showEmpty || tmdbUnavailable)
 
   return (
-    <section>
+    <section className="page">
       <h1>Search</h1>
       <SearchForm onSearch={handleSearch} disabled={loading} />
+      {loading && <p className="state-message">Searching...</p>}
       {error && <p role="alert">{error}</p>}
-      {showEmpty && <p>No movies found for &ldquo;{query}&rdquo;.</p>}
+      {showEmpty && <p className="state-message">No movies found for &ldquo;{query}&rdquo;.</p>}
       {offerManualAdd && !showManualForm && (
         <button type="button" onClick={() => setShowManualForm(true)}>
           Add manually
         </button>
       )}
       {offerManualAdd && showManualForm && <ManualAddForm />}
-      <ul>
-        {results.map((result) => (
-          <li key={result.tmdbId}>
-            <SearchResultCard result={result} />
-          </li>
-        ))}
-      </ul>
+      {results.length > 0 && (
+        <PosterGrid>
+          {results.map((result) => (
+            <SearchResultCard key={result.tmdbId} result={result} />
+          ))}
+        </PosterGrid>
+      )}
       {page > 0 && page < totalPages && (
-        <button type="button" onClick={handleLoadMore} disabled={loading}>
+        <button type="button" className="load-more" onClick={handleLoadMore} disabled={loading}>
           Load more
         </button>
       )}

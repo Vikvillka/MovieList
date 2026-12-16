@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import { SearchIcon } from '../../shared/icons'
+import './Search.css'
 
 interface SearchFormProps {
   onSearch: (query: string) => void
@@ -24,18 +26,26 @@ export function SearchForm({ onSearch, disabled = false }: SearchFormProps) {
   }
 
   return (
-    <form role="search" onSubmit={handleSubmit}>
-      <label htmlFor="movie-title">Movie title</label>{' '}
-      <input
-        id="movie-title"
-        type="text"
-        value={value}
-        maxLength={MAX_QUERY_LENGTH}
-        onChange={(event) => setValue(event.target.value)}
-      />{' '}
-      <button type="submit" disabled={disabled}>
-        Search
-      </button>
+    <form role="search" className="search-form" onSubmit={handleSubmit}>
+      <div className="search-form__row">
+        <label htmlFor="movie-title" className="visually-hidden">
+          Movie title
+        </label>
+        <span className="search-form__icon">
+          <SearchIcon />
+        </span>
+        <input
+          id="movie-title"
+          type="text"
+          placeholder="Search for a movie..."
+          value={value}
+          maxLength={MAX_QUERY_LENGTH}
+          onChange={(event) => setValue(event.target.value)}
+        />
+        <button type="submit" disabled={disabled}>
+          Search
+        </button>
+      </div>
       {validationError && <p role="alert">{validationError}</p>}
     </form>
   )
