@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace MovieList.Api.Infrastructure.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261214193313_InitialLibrary")]
+    [Migration("20261216180649_InitialLibrary")]
     partial class InitialLibrary
     {
         /// <inheritdoc />
@@ -28,58 +28,74 @@ namespace MovieList.Api.Infrastructure.Migrations
             modelBuilder.Entity("MovieList.Api.Modules.Library.LibraryMovie", b =>
                 {
                     b.Property<Guid>("Id")
-                        .HasColumnType("uuid");
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
 
                     b.Property<DateTimeOffset>("DateAdded")
-                        .HasColumnType("timestamptz");
+                        .HasColumnType("timestamptz")
+                        .HasColumnName("date_added");
 
                     b.PrimitiveCollection<string[]>("Genres")
-                        .HasColumnType("text[]");
+                        .HasColumnType("text[]")
+                        .HasColumnName("genres");
 
                     b.Property<string>("NormalizedTitle")
                         .IsRequired()
-                        .HasColumnType("varchar(300)");
+                        .HasColumnType("varchar(300)")
+                        .HasColumnName("normalized_title");
 
                     b.Property<string>("OriginalTitle")
-                        .HasColumnType("varchar(300)");
+                        .HasColumnType("varchar(300)")
+                        .HasColumnName("original_title");
 
                     b.Property<string>("Overview")
-                        .HasColumnType("text");
+                        .HasColumnType("text")
+                        .HasColumnName("overview");
 
                     b.Property<string>("PersonalNote")
-                        .HasColumnType("text");
+                        .HasColumnType("text")
+                        .HasColumnName("personal_note");
 
                     b.Property<short?>("PersonalRating")
-                        .HasColumnType("smallint");
+                        .HasColumnType("smallint")
+                        .HasColumnName("personal_rating");
 
                     b.Property<string>("PosterPath")
-                        .HasColumnType("varchar(200)");
+                        .HasColumnType("varchar(200)")
+                        .HasColumnName("poster_path");
 
                     b.Property<short?>("ReleaseYear")
-                        .HasColumnType("smallint");
+                        .HasColumnType("smallint")
+                        .HasColumnName("release_year");
 
                     b.Property<int?>("RuntimeMinutes")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("runtime_minutes");
 
                     b.Property<string>("Source")
                         .IsRequired()
-                        .HasColumnType("varchar(10)");
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("source");
 
                     b.Property<string>("Status")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
                         .HasColumnType("varchar(20)")
-                        .HasDefaultValue("want_to_watch");
+                        .HasDefaultValue("want_to_watch")
+                        .HasColumnName("status");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("varchar(300)");
+                        .HasColumnType("varchar(300)")
+                        .HasColumnName("title");
 
                     b.Property<int?>("TmdbId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("tmdb_id");
 
                     b.Property<decimal?>("TmdbRating")
-                        .HasColumnType("numeric(3,1)");
+                        .HasColumnType("numeric(3,1)")
+                        .HasColumnName("tmdb_rating");
 
                     b.HasKey("Id");
 

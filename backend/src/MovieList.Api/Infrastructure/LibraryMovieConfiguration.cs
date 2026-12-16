@@ -19,22 +19,22 @@ public class LibraryMovieConfiguration : IEntityTypeConfiguration<LibraryMovie>
         });
 
         builder.HasKey(m => m.Id);
-        builder.Property(m => m.Id).HasColumnType("uuid").ValueGeneratedNever();
-        builder.Property(m => m.Source).HasColumnType("varchar(10)").IsRequired();
-        builder.Property(m => m.TmdbId).HasColumnType("integer");
-        builder.Property(m => m.Title).HasColumnType("varchar(300)").IsRequired();
-        builder.Property(m => m.OriginalTitle).HasColumnType("varchar(300)");
-        builder.Property(m => m.NormalizedTitle).HasColumnType("varchar(300)").IsRequired();
-        builder.Property(m => m.ReleaseYear).HasColumnType("smallint");
-        builder.Property(m => m.PosterPath).HasColumnType("varchar(200)");
-        builder.Property(m => m.Overview).HasColumnType("text");
-        builder.Property(m => m.Genres).HasColumnType("text[]");
-        builder.Property(m => m.RuntimeMinutes).HasColumnType("integer");
-        builder.Property(m => m.TmdbRating).HasColumnType("numeric(3,1)");
-        builder.Property(m => m.Status).HasColumnType("varchar(20)").IsRequired().HasDefaultValue("want_to_watch");
-        builder.Property(m => m.PersonalRating).HasColumnType("smallint");
-        builder.Property(m => m.PersonalNote).HasColumnType("text");
-        builder.Property(m => m.DateAdded).HasColumnType("timestamptz").IsRequired();
+        builder.Property(m => m.Id).HasColumnName("id").HasColumnType("uuid").ValueGeneratedNever();
+        builder.Property(m => m.Source).HasColumnName("source").HasColumnType("varchar(10)").IsRequired();
+        builder.Property(m => m.TmdbId).HasColumnName("tmdb_id").HasColumnType("integer");
+        builder.Property(m => m.Title).HasColumnName("title").HasColumnType("varchar(300)").IsRequired();
+        builder.Property(m => m.OriginalTitle).HasColumnName("original_title").HasColumnType("varchar(300)");
+        builder.Property(m => m.NormalizedTitle).HasColumnName("normalized_title").HasColumnType("varchar(300)").IsRequired();
+        builder.Property(m => m.ReleaseYear).HasColumnName("release_year").HasColumnType("smallint");
+        builder.Property(m => m.PosterPath).HasColumnName("poster_path").HasColumnType("varchar(200)");
+        builder.Property(m => m.Overview).HasColumnName("overview").HasColumnType("text");
+        builder.Property(m => m.Genres).HasColumnName("genres").HasColumnType("text[]");
+        builder.Property(m => m.RuntimeMinutes).HasColumnName("runtime_minutes").HasColumnType("integer");
+        builder.Property(m => m.TmdbRating).HasColumnName("tmdb_rating").HasColumnType("numeric(3,1)");
+        builder.Property(m => m.Status).HasColumnName("status").HasColumnType("varchar(20)").IsRequired().HasDefaultValue("want_to_watch");
+        builder.Property(m => m.PersonalRating).HasColumnName("personal_rating").HasColumnType("smallint");
+        builder.Property(m => m.PersonalNote).HasColumnName("personal_note").HasColumnType("text");
+        builder.Property(m => m.DateAdded).HasColumnName("date_added").HasColumnType("timestamptz").IsRequired();
 
         builder.HasIndex(m => m.TmdbId)
             .IsUnique()

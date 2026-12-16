@@ -15,26 +15,26 @@ namespace MovieList.Api.Infrastructure.Migrations
                 name: "library_movies",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    Source = table.Column<string>(type: "varchar(10)", nullable: false),
-                    TmdbId = table.Column<int>(type: "integer", nullable: true),
-                    Title = table.Column<string>(type: "varchar(300)", nullable: false),
-                    OriginalTitle = table.Column<string>(type: "varchar(300)", nullable: true),
-                    NormalizedTitle = table.Column<string>(type: "varchar(300)", nullable: false),
-                    ReleaseYear = table.Column<short>(type: "smallint", nullable: true),
-                    PosterPath = table.Column<string>(type: "varchar(200)", nullable: true),
-                    Overview = table.Column<string>(type: "text", nullable: true),
-                    Genres = table.Column<string[]>(type: "text[]", nullable: true),
-                    RuntimeMinutes = table.Column<int>(type: "integer", nullable: true),
-                    TmdbRating = table.Column<decimal>(type: "numeric(3,1)", nullable: true),
-                    Status = table.Column<string>(type: "varchar(20)", nullable: false, defaultValue: "want_to_watch"),
-                    PersonalRating = table.Column<short>(type: "smallint", nullable: true),
-                    PersonalNote = table.Column<string>(type: "text", nullable: true),
-                    DateAdded = table.Column<DateTimeOffset>(type: "timestamptz", nullable: false)
+                    id = table.Column<Guid>(type: "uuid", nullable: false),
+                    source = table.Column<string>(type: "varchar(10)", nullable: false),
+                    tmdb_id = table.Column<int>(type: "integer", nullable: true),
+                    title = table.Column<string>(type: "varchar(300)", nullable: false),
+                    original_title = table.Column<string>(type: "varchar(300)", nullable: true),
+                    normalized_title = table.Column<string>(type: "varchar(300)", nullable: false),
+                    release_year = table.Column<short>(type: "smallint", nullable: true),
+                    poster_path = table.Column<string>(type: "varchar(200)", nullable: true),
+                    overview = table.Column<string>(type: "text", nullable: true),
+                    genres = table.Column<string[]>(type: "text[]", nullable: true),
+                    runtime_minutes = table.Column<int>(type: "integer", nullable: true),
+                    tmdb_rating = table.Column<decimal>(type: "numeric(3,1)", nullable: true),
+                    status = table.Column<string>(type: "varchar(20)", nullable: false, defaultValue: "want_to_watch"),
+                    personal_rating = table.Column<short>(type: "smallint", nullable: true),
+                    personal_note = table.Column<string>(type: "text", nullable: true),
+                    date_added = table.Column<DateTimeOffset>(type: "timestamptz", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_library_movies", x => x.Id);
+                    table.PrimaryKey("PK_library_movies", x => x.id);
                     table.CheckConstraint("ck_library_movies_manual_requires_year", "source = 'tmdb' OR release_year IS NOT NULL");
                     table.CheckConstraint("ck_library_movies_personal_rating_range", "personal_rating IS NULL OR (personal_rating BETWEEN 1 AND 10)");
                     table.CheckConstraint("ck_library_movies_rating_only_watched", "personal_rating IS NULL OR status = 'watched'");
@@ -46,19 +46,19 @@ namespace MovieList.Api.Infrastructure.Migrations
             migrationBuilder.CreateIndex(
                 name: "ix_library_movies_status",
                 table: "library_movies",
-                column: "Status");
+                column: "status");
 
             migrationBuilder.CreateIndex(
                 name: "ux_library_movies_title_year",
                 table: "library_movies",
-                columns: new[] { "NormalizedTitle", "ReleaseYear" },
+                columns: new[] { "normalized_title", "release_year" },
                 unique: true,
                 filter: "release_year IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "ux_library_movies_tmdb_id",
                 table: "library_movies",
-                column: "TmdbId",
+                column: "tmdb_id",
                 unique: true,
                 filter: "tmdb_id IS NOT NULL");
         }
