@@ -1,61 +1,32 @@
-import { useState } from 'react'
-
 interface RatingControlProps {
   status: string
   rating: number | null
   onSave: (rating: number | null) => void
+  disabled?: boolean
 }
 
-const INVALID_RATING_MESSAGE = 'Enter a whole number from 1 to 10.'
+const RATINGS = Array.from({ length: 10 }, (_, index) => index + 1)
 
-export function RatingControl({ status, rating, onSave }: RatingControlProps) {
-  const isWatched = status === 'watched'
-  const savedText = rating === null ? '' : String(rating)
-  // Draft is null until the user types, so the input always shows the saved rating by default.
-  const [draft, setDraft] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const text = draft ?? savedText
-
-  function handleSave() {
-    const trimmed = text.trim()
-    const value = Number(trimmed)
-    if (!/^\d+$/.test(trimmed) || value < 1 || value > 10) {
-      // Dropping the draft restores the saved rating so the rejected entry is not kept.
-      setError(INVALID_RATING_MESSAGE)
-      setDraft(null)
-      return
-    }
-
-    setError(null)
-    setDraft(null)
-    onSave(value)
-  }
-
-  function handleClear() {
-    setError(null)
-    setDraft(null)
-    onSave(null)
+export function RatingControl({ status, rating, onSave, disabled = false }: RatingControlProps) {
+  if (status !== 'watched') {
+    return <p className="rating-hint">Ratings require the Watched status.</p>
   }
 
   return (
-    <div>
-      <label htmlFor="personal-rating">Personal rating</label>{' '}
-      <input
-        id="personal-rating"
-        type="text"
-        inputMode="numeric"
-        value={text}
-        disabled={!isWatched}
-        onChange={(event) => setDraft(event.target.value)}
-      />{' '}
-      <button type="button" onClick={handleSave} disabled={!isWatched}>
-        Save rating
-      </button>{' '}
-      <button type="button" onClick={handleClear} disabled={!isWatched || rating === null}>
-        Clear rating
-      </button>
-      {!isWatched && <p>Ratings require the Watched status.</p>}
-      {error && <p role="alert">{error}</p>}
+    <div className="rating-picker" role="group" aria-label="Personal rating">
+      {RATINGS.map((value) => (
+        <button
+          key={value}
+          type="button"
+          className={value === rating ? 'rating-picker__item rating-picker__item--active' : 'rating-picker__item'}
+          aria-pressed={value === rating}
+          disabled={disabled}
+          // Selecting the current rating again clears it.
+          onClick={() => onSave(value === rating ? null : value)}
+        >
+          {value}
+        </button>
+      ))}
     </div>
   )
 }

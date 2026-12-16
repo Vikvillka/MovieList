@@ -9,6 +9,7 @@ import {
   type UpdateLibraryMovieInput,
 } from '../../api/libraryApi'
 import { ConfirmDialog } from '../../shared/ConfirmDialog'
+import { FilmIcon, StarIcon } from '../../shared/icons'
 import { posterUrl } from '../../shared/posterUrl'
 import { ManualFieldsForm } from './ManualFieldsForm'
 import { PersonalNoteEditor } from './PersonalNoteEditor'
@@ -107,79 +108,71 @@ export function LibraryMovieDetailsPage() {
   }
 
   const poster = posterUrl(movie.posterPath)
+  const meta = [
+    movie.releaseYear !== null ? String(movie.releaseYear) : null,
+    movie.runtimeMinutes !== null ? `${movie.runtimeMinutes} min` : null,
+    movie.genres !== null && movie.genres.length > 0 ? movie.genres.join(', ') : null,
+  ].filter((part): part is string => part !== null)
 
   return (
     <section className="page details">
-      <h1>Library movie details</h1>
       <div className="details__layout">
         {poster ? (
           <img className="details__poster" src={poster} alt={`${movie.title} poster`} />
         ) : (
-          <div className="details__placeholder" />
+          <div className="details__placeholder">
+            <FilmIcon />
+          </div>
         )}
+
         <div className="details__body">
-      <h2>{movie.title}</h2>
+          <header>
+            <h1>{movie.title}</h1>
+            {movie.source !== 'manual' && (
+              <p className="details__meta" data-testid="movie-meta">
+                {meta.join(' · ')}
+              </p>
+            )}
+            {movie.tmdbRating !== null && (
+              <p className="details__tmdb" data-testid="tmdb-rating">
+                <StarIcon />
+                {movie.tmdbRating}
+                <span> TMDB</span>
+              </p>
+            )}
+          </header>
+
+          <StatusControl status={movie.status} disabled={busy} onChange={(status) => void save({ status })} />
+          <RatingControl
+            status={movie.status}
+            rating={movie.personalRating}
+            disabled={busy}
+            onSave={(personalRating) => void save({ personalRating })}
+          />
+          <PersonalNoteEditor
+            key={movie.personalNote ?? ''}
+            note={movie.personalNote}
+            saving={busy}
+            onSave={(personalNote) => void save({ personalNote })}
+          />
+
+          {actionError && <p role="alert">{actionError}</p>}
+          {saved && <p role="status">Saved.</p>}
+        </div>
+      </div>
 
       {movie.source === 'manual' ? (
         <ManualFieldsForm key={movie.id} movie={movie} saving={busy} onSave={(input) => void save(input)} />
       ) : (
-        <dl>
-          {movie.originalTitle && (
-            <>
-              <dt>Original title</dt>
-              <dd>{movie.originalTitle}</dd>
-            </>
-          )}
-          {movie.releaseYear !== null && (
-            <>
-              <dt>Release year</dt>
-              <dd>{movie.releaseYear}</dd>
-            </>
-          )}
-          {movie.runtimeMinutes !== null && (
-            <>
-              <dt>Runtime</dt>
-              <dd>{movie.runtimeMinutes} min</dd>
-            </>
-          )}
-          {movie.genres !== null && movie.genres.length > 0 && (
-            <>
-              <dt>Genres</dt>
-              <dd>{movie.genres.join(', ')}</dd>
-            </>
-          )}
-          {movie.tmdbRating !== null && (
-            <>
-              <dt>TMDB rating</dt>
-              <dd>{movie.tmdbRating}</dd>
-            </>
-          )}
-          {movie.overview && (
-            <>
-              <dt>Overview</dt>
-              <dd>{movie.overview}</dd>
-            </>
-          )}
-        </dl>
+        movie.originalTitle || movie.overview ? (
+          <div className="details__text">
+            {movie.originalTitle && <p>Original title: {movie.originalTitle}</p>}
+            {movie.overview && <p>{movie.overview}</p>}
+          </div>
+        ) : null
       )}
 
-      <StatusControl status={movie.status} disabled={busy} onChange={(status) => void save({ status })} />
-      <RatingControl
-        status={movie.status}
-        rating={movie.personalRating}
-        onSave={(personalRating) => void save({ personalRating })}
-      />
-      <PersonalNoteEditor
-        key={movie.personalNote ?? ''}
-        note={movie.personalNote}
-        saving={busy}
-        onSave={(personalNote) => void save({ personalNote })}
-      />
-
-      {actionError && <p role="alert">{actionError}</p>}
-      {saved && <p role="status">Saved.</p>}
-
-      <button type="button" disabled={busy} onClick={() => setConfirmingRemoval(true)}>
+      <button type="button" className="link-danger" disabled={busy} onClick={() => setConfirmingRemoval(true)}>
         Remove from library
       </button>
       {confirmingRemoval && (
@@ -192,8 +185,6 @@ export function LibraryMovieDetailsPage() {
           onCancel={() => setConfirmingRemoval(false)}
         />
       )}
-        </div>
-      </div>
     </section>
   )
 }

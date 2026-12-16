@@ -15,7 +15,7 @@ export function PersonalNoteEditor({ note, saving, onSave }: PersonalNoteEditorP
     <div>
       <label htmlFor="personal-note">Personal note</label>
       <br />
-      <textarea id="personal-note" value={text} rows={4} onChange={(event) => setDraft(event.target.value)} />
+      <textarea id="personal-note" value={text} rows={3} onChange={(event) => setDraft(event.target.value)} />
       <br />
       <button
         type="button"

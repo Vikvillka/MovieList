@@ -10,48 +10,55 @@ afterEach(() => {
 })
 
 describe('RatingControl', () => {
-  it('explains that ratings need the Watched status and disables input for Want to Watch', () => {
+  it('hides the rating buttons and explains the rule for Want to Watch', () => {
     render(<RatingControl status="want_to_watch" rating={null} onSave={vi.fn()} />)
 
-    expect(screen.getByText(/Ratings require the Watched status/)).toBeInTheDocument()
-    expect(screen.getByRole('textbox', { name: 'Personal rating' })).toBeDisabled()
+    expect(screen.getByText('Ratings require the Watched status.')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '5' })).not.toBeInTheDocument()
   })
 
-  it('saves a whole number from 1 to 10 for a Watched movie', async () => {
+  it('shows buttons 1 to 10 for a Watched movie and no text input', () => {
+    render(<RatingControl status="watched" rating={null} onSave={vi.fn()} />)
+
+    for (let value = 1; value <= 10; value += 1) {
+      expect(screen.getByRole('button', { name: String(value) })).toHaveAttribute('aria-pressed', 'false')
+    }
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('highlights the current rating', () => {
+    render(<RatingControl status="watched" rating={7} onSave={vi.fn()} />)
+
+    expect(screen.getByRole('button', { name: '7' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: '8' })).toHaveAttribute('aria-pressed', 'false')
+  })
+
+  it('saves the clicked rating', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
     render(<RatingControl status="watched" rating={null} onSave={onSave} />)
 
-    await user.type(screen.getByRole('textbox', { name: 'Personal rating' }), '8')
-    await user.click(screen.getByRole('button', { name: 'Save rating' }))
+    await user.click(screen.getByRole('button', { name: '8' }))
 
     expect(onSave).toHaveBeenCalledWith(8)
   })
 
-  it('rejects invalid entries with a message and keeps the previous rating', async () => {
+  it('changes the rating when another number is clicked', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
     render(<RatingControl status="watched" rating={6} onSave={onSave} />)
-    const input = screen.getByRole('textbox', { name: 'Personal rating' })
 
-    for (const invalid of ['0', '11', '7.5', 'abc']) {
-      await user.clear(input)
-      await user.type(input, invalid)
-      await user.click(screen.getByRole('button', { name: 'Save rating' }))
+    await user.click(screen.getByRole('button', { name: '9' }))
 
-      expect(screen.getByRole('alert')).toHaveTextContent('Enter a whole number from 1 to 10.')
-      expect(input).toHaveValue('6')
-    }
-
-    expect(onSave).not.toHaveBeenCalled()
+    expect(onSave).toHaveBeenCalledWith(9)
   })
 
-  it('clears the rating while the movie stays Watched', async () => {
+  it('clears the rating when the current number is clicked again', async () => {
     const user = userEvent.setup()
     const onSave = vi.fn()
     render(<RatingControl status="watched" rating={7} onSave={onSave} />)
 
-    await user.click(screen.getByRole('button', { name: 'Clear rating' }))
+    await user.click(screen.getByRole('button', { name: '7' }))
 
     expect(onSave).toHaveBeenCalledWith(null)
   })

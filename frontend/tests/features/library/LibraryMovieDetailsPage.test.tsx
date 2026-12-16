@@ -84,6 +84,50 @@ describe('LibraryMovieDetailsPage', () => {
     expect(screen.getByRole('textbox', { name: 'Personal note' })).toHaveValue('Great ending')
   })
 
+  it('shows the title as the heading with year, runtime, genres, and the TMDB rating', async () => {
+    renderPage(tmdbMovie)
+
+    expect(await screen.findByRole('heading', { name: 'The Matrix' })).toBeInTheDocument()
+    expect(screen.getByTestId('movie-meta')).toHaveTextContent('1999')
+    expect(screen.getByTestId('movie-meta')).toHaveTextContent('136 min')
+    expect(screen.getByTestId('movie-meta')).toHaveTextContent('Sci-Fi')
+    expect(screen.getByTestId('tmdb-rating')).toHaveTextContent('8.2')
+  })
+
+  it('saves a status change immediately', async () => {
+    const user = userEvent.setup()
+    renderPage(tmdbMovie)
+    mockedUpdate.mockResolvedValue({ ...tmdbMovie, status: 'watched' })
+
+    await user.click(await screen.findByRole('button', { name: 'Watched' }))
+
+    expect(mockedUpdate).toHaveBeenCalledWith('m1', { status: 'watched' })
+    expect(await screen.findByRole('button', { name: 'Watched' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('saves a rating with one click for a Watched movie', async () => {
+    const user = userEvent.setup()
+    renderPage({ ...tmdbMovie, status: 'watched' })
+    mockedUpdate.mockResolvedValue({ ...tmdbMovie, status: 'watched', personalRating: 9 })
+
+    await user.click(await screen.findByRole('button', { name: '9' }))
+
+    expect(mockedUpdate).toHaveBeenCalledWith('m1', { personalRating: 9 })
+    expect(await screen.findByRole('button', { name: '9' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('keeps the previous status and shows an error when a status change fails', async () => {
+    const user = userEvent.setup()
+    renderPage(tmdbMovie)
+    mockedUpdate.mockRejectedValue(new ApiError(500, 'Server error', 'The request failed.'))
+
+    await user.click(await screen.findByRole('button', { name: 'Watched' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('The request failed.')
+    expect(screen.getByRole('button', { name: 'Want to Watch' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
   it('shows TMDB data as read-only text for a TMDB movie', async () => {
     renderPage(tmdbMovie)
 

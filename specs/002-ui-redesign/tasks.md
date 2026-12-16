@@ -141,6 +141,27 @@
 
 ---
 
+## Phase 8: User Story 7 - Concise movie details with quick rating (Priority: P2)
+
+**Goal**: Compact library details page with segmented status buttons and a one-click 1 to 10 rating.
+
+**Independent Test**: Switch a movie to Watched, rate it, change and clear the rating, switch back to Want to Watch.
+
+### Tests (write first, must fail)
+
+- [X] T034 [P] [US7] Rewrite `frontend/tests/features/library/StatusControl.test.tsx`: two buttons Want to Watch and Watched; the current one has `aria-pressed`; clicking the other reports it; clicking the current one reports nothing (FR-029)
+- [X] T035 [P] [US7] Rewrite `frontend/tests/features/library/RatingControl.test.tsx`: Want to Watch hides the buttons and shows "Ratings require the Watched status."; Watched shows buttons 1 to 10 with the current one pressed; clicking a number saves it; clicking the pressed number saves null; no text input (FR-030)
+- [X] T036 [P] [US7] Update `frontend/tests/features/library/LibraryMovieDetailsPage.test.tsx`: title is the page heading once loaded, with year, runtime, genres, and TMDB rating shown; status and rating changes call `updateLibraryMovie` immediately; a failed save shows an error and keeps the previous values; removal stays behind the confirmation dialog (FR-028, FR-031)
+
+### Implementation
+
+- [X] T037 [US7] Rework `frontend/src/features/library/StatusControl.tsx` into segmented buttons (depends on T034)
+- [X] T038 [US7] Rework `frontend/src/features/library/RatingControl.tsx` into ten rating buttons with clear-on-reselect (depends on T035)
+- [X] T039 [US7] Rework the layout of `frontend/src/features/library/LibraryMovieDetailsPage.tsx` and `frontend/src/shared/Details.css`: poster left; title, meta line, TMDB rating, status, rating, note right; overview below; small secondary remove action (depends on T036 to T038)
+- [ ] T040 [US7] Re-run `npm test`, `npm run lint`, `npx tsc -b --noEmit`, and the details scenarios of [quickstart.md](quickstart.md) at 1280, 768, and 360 px
+
+---
+
 ## Dependencies & Execution Order
 
 - **Phase 1** (T001) first.
@@ -174,4 +195,4 @@
 
 ## Format Validation
 
-All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Total: 33 tasks.
+All tasks use the form `- [ ] Txxx [P?] [USn?] Description with file path`. Total: 40 tasks.

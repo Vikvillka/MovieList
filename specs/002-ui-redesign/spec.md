@@ -22,6 +22,13 @@
 - Q: Which actions appear on a library card? → A: None. Clicking the card opens the movie details view, where status, rating, note, and removal are managed.
 - Q: Which mobile navigation is used? → A: A bottom bar with Home, Search, and Library.
 
+### Session 2026-12-16 (details page review)
+
+- Q: How is the personal rating set on the library movie details page? → A: A row of ten buttons (1 to 10); one click saves, clicking the current rating clears it. The text field and the Save and Clear buttons are removed. Invalid values cannot be entered.
+- Q: How is the status changed? → A: Two segmented buttons, Want to Watch and Watched, saved immediately.
+- Q: What is shown for the rating when the status is Want to Watch? → A: The rating buttons are hidden and the text "Ratings require the Watched status." is shown.
+- Q: What is the page layout? → A: Poster on the left; on the right the title, year, runtime, genres, TMDB rating, status, personal rating, and note; overview below; removal is a small secondary action at the bottom.
+
 ## Scope
 
 In scope: visual and layout redesign of the existing screens, plus a Recently Added default ordering on Home. No new product features, data fields, or backend changes. Existing rules from `001-movie-library-mvp` (statuses, rating rules, duplicates, TMDB attribution, English-only text) remain in force.
@@ -146,6 +153,27 @@ All three pages work without horizontal page overflow on desktop, tablet, and mo
 
 ---
 
+### User Story 7 - Concise movie details with quick rating (Priority: P2)
+
+The user opens a library movie and sees a compact page where the status and the personal rating are set with one click each.
+
+**Why this priority**: Rating and status are the most frequent actions on this page.
+
+**Independent Test**: Open a library movie, switch it to Watched, rate it, change the rating, clear it, and switch back to Want to Watch.
+
+**Acceptance Scenarios**:
+
+1. **Given** a library movie details page, **When** it loads, **Then** the poster is on the left and the title, year, runtime, genres, TMDB rating, status, personal rating, and note are grouped on the right, with the overview below.
+2. **Given** the status buttons, **When** the user selects the other status, **Then** it is saved immediately and the selected button is highlighted.
+3. **Given** a Watched movie, **When** the user selects a number from 1 to 10, **Then** the rating is saved immediately and that number is highlighted.
+4. **Given** a Watched movie with a rating, **When** the user selects the highlighted number again, **Then** the rating is removed and the movie stays Watched.
+5. **Given** a Want to Watch movie, **When** the page is shown, **Then** the rating buttons are hidden and the text "Ratings require the Watched status." is shown.
+6. **Given** a Watched movie with a rating, **When** the user changes the status to Want to Watch, **Then** the rating is removed.
+7. **Given** a failed save, **When** the response arrives, **Then** an error is shown and the previous status and rating remain displayed.
+8. **Given** the page, **When** the user wants to remove the movie, **Then** a small secondary "Remove from library" action opens the existing confirmation dialog.
+
+---
+
 ### Edge Cases
 
 - Library with a very long title: the title is truncated to a fixed number of lines on the card and fully shown on the details view.
@@ -186,7 +214,11 @@ All three pages work without horizontal page overflow on desktop, tablet, and mo
 - **FR-024**: All pages MUST be usable on desktop, tablet, and mobile without horizontal page overflow, with a two-column poster grid on mobile.
 - **FR-025**: The application MUST keep the TMDB attribution visible on pages that show TMDB data and MUST keep all text in English.
 - **FR-026**: The application MUST NOT show a Watching status anywhere.
-- **FR-027**: The movie details views (TMDB and library) MUST adopt the same visual theme and keep their existing behavior.
+- **FR-027**: The movie details views (TMDB and library) MUST adopt the same visual theme and keep their existing behavior, except as changed by FR-028 to FR-031.
+- **FR-028**: The library movie details page MUST show the poster on the left and the title, year, runtime, genres, TMDB rating, status, personal rating, and note on the right, with the overview below.
+- **FR-029**: The status MUST be changed with two segmented buttons (Want to Watch, Watched) that save immediately.
+- **FR-030**: The personal rating MUST be set with ten buttons (1 to 10) that save immediately; selecting the current rating MUST clear it; the buttons MUST be hidden for Want to Watch with the text "Ratings require the Watched status." shown instead. The rules of `001-movie-library-mvp` FR-018 to FR-021 remain in force.
+- **FR-031**: The removal action MUST be a small secondary action and MUST keep the confirmation dialog.
 
 ### Key Entities *(include if feature involves data)*
 

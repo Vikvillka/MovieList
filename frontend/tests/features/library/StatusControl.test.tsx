@@ -10,10 +10,11 @@ afterEach(() => {
 })
 
 describe('StatusControl', () => {
-  it('shows the current status', () => {
+  it('highlights the current status', () => {
     render(<StatusControl status="watched" onChange={vi.fn()} />)
 
-    expect(screen.getByRole('combobox', { name: 'Status' })).toHaveValue('watched')
+    expect(screen.getByRole('button', { name: 'Watched' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Want to Watch' })).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('reports the newly selected status', async () => {
@@ -21,8 +22,18 @@ describe('StatusControl', () => {
     const onChange = vi.fn()
     render(<StatusControl status="want_to_watch" onChange={onChange} />)
 
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Status' }), 'watched')
+    await user.click(screen.getByRole('button', { name: 'Watched' }))
 
     expect(onChange).toHaveBeenCalledWith('watched')
+  })
+
+  it('reports nothing when the current status is selected again', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<StatusControl status="watched" onChange={onChange} />)
+
+    await user.click(screen.getByRole('button', { name: 'Watched' }))
+
+    expect(onChange).not.toHaveBeenCalled()
   })
 })
