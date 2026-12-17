@@ -20,4 +20,4 @@
 ## Phase 3: Verification
 
 - [X] T008 Run `dotnet test backend/MovieList.sln`, and in `frontend` run `npm test`, `npx tsc -b --noEmit`, `npx oxlint`, `npx vite build`
-- [ ] T009 Manual check at 1280, 768, and 360 px: rows scroll sideways, no page overflow, add from a row works, a row error does not affect other rows
+- [X] T009 Manual check at 1280, 768, and 360 px: rows scroll sideways, no page overflow, add from a row works, a row error does not affect other rows
